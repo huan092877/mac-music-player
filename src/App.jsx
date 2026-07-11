@@ -10,7 +10,6 @@ import { UIProvider } from './store/UIContext.jsx';
 import Discover from './pages/Discover.jsx';
 import Browse from './pages/Browse.jsx';
 import Radio from './pages/Radio.jsx';
-import Videos from './pages/Videos.jsx';
 import Rank from './pages/Rank.jsx';
 import Recent from './pages/Recent.jsx';
 import Artists from './pages/Artists.jsx';
@@ -25,6 +24,7 @@ import Search from './pages/Search.jsx';
 import NowPlaying from './pages/NowPlaying.jsx';
 import Profile from './pages/Profile.jsx';
 import Favorites from './pages/Favorites.jsx';
+import Videos from './pages/Videos.jsx';
 
 export default function App() {
   const [settingsOpen, setSettingsOpen] = React.useState(false);
@@ -54,7 +54,6 @@ export default function App() {
               <Route path="/" element={<Discover />} />
               <Route path="/browse" element={<Browse />} />
               <Route path="/radio" element={<Radio />} />
-              <Route path="/videos" element={<Videos />} />
               <Route path="/rank" element={<Rank />} />
               <Route path="/recent" element={<Recent />} />
               <Route path="/artists" element={<Artists />} />
@@ -65,6 +64,7 @@ export default function App() {
               <Route path="/my-playlist/:id" element={<UserPlaylistDetail />} />
               <Route path="/album/:id" element={<AlbumDetail />} />
               <Route path="/local" element={<LocalMusic />} />
+              <Route path="/videos" element={<Videos />} />
               <Route path="/search" element={<Search />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/favorites" element={<Favorites />} />

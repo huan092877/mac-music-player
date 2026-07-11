@@ -1,11 +1,7 @@
+import { fixedSongs, fixedVideos } from './fixedMedia.js';
+
 /* Cookie Music — 本地推荐曲库
    歌手 / 专辑 / 曲目均为真实热门华语作品（演示用，在线播放请走搜索 API）。 */
-import {
-  vueMusicBoxAlbums,
-  vueMusicBoxArtists,
-  vueMusicBoxPlaylists,
-  vueMusicBoxVideos,
-} from './vueMusicBoxData.js';
 
 const album = (id, title, artist, year, c1, c2, tracks) => ({
   id, title, artist, year, colors: [c1, c2], seed: title, tracks,
@@ -14,6 +10,19 @@ const T = (n, title, dur, explicit) => ({ n, title, dur, explicit: !!explicit })
 const releaseTrack = (n, title, artist, dur, region) => ({ n, title, artist, dur, region });
 
 export const albums = [
+  album('music-master-fixed', 'Music-master 固定资源', 'Music-master', 2026, '#0A84FF', '#FF375F',
+    fixedSongs.map((song, index) => ({
+      n: index + 1,
+      title: song.title,
+      artist: song.artist,
+      dur: song.dur,
+      url: song.url,
+      id: song.id,
+      sourcePath: song.sourcePath,
+      format: song.format,
+      size: song.size,
+      playable: song.playable,
+    }))),
   album('ye-hui-mei', '叶惠美', '周杰伦', 2003, '#FA2D48', '#FB5C74', [
     T(1, '以父之名', '5:42'), T(2, '懦夫', '3:37'), T(3, '晴天', '4:29'),
     T(4, '三年二班', '4:30'), T(5, '东风破', '5:15'), T(6, '你听得到', '3:49'),
@@ -99,16 +108,15 @@ export const albums = [
     T(4, '孙子兵法', '3:58'),
   ]),
 ];
-albums.push(...vueMusicBoxAlbums);
 
 export const playlists = [
+  { id: 'music-master-fixed', title: '固定资源', subtitle: 'Music-master 本地可播放歌曲', seed: 'Music-master 固定资源', colors: ['#0A84FF', '#FF375F'] },
   { id: 'new-mix', title: '华语热歌', subtitle: '周杰伦、林俊杰、邓紫棋', seed: '华语热歌', colors: ['#FA2D48', '#FB5C74'] },
   { id: 'chill', title: '轻松听', subtitle: '陈奕迅、李荣浩 等', seed: '轻松听', colors: ['#34C7B5', '#0A84FF'] },
   { id: 'focus', title: '专注时光', subtitle: '节奏舒缓 · 适合工作', seed: '专注时光', colors: ['#5E5CE6', '#BF5AF2'] },
   { id: 'heavy', title: '循环热单', subtitle: '本周最常听', seed: '循环热单', colors: ['#FF8A5B', '#FF2D55'] },
   { id: 'late', title: '深夜电台', subtitle: '薛之谦、陈奕迅精选', seed: '深夜电台', colors: ['#7B2FF7', '#F107A3'] },
 ];
-playlists.push(...vueMusicBoxPlaylists);
 
 /* alias：歌手照片检索用的国际通用名（Deezer 等海外源对中文名匹配不稳） */
 export const artists = [
@@ -125,9 +133,6 @@ export const artists = [
   { id: 'hebe', name: '田馥甄', seed: '田馥甄', alias: 'Hebe Tien' },
   { id: 'tao', name: '陶喆', seed: '陶喆', alias: 'David Tao' },
 ];
-artists.push(...vueMusicBoxArtists);
-
-export const videos = vueMusicBoxVideos;
 
 export const banners = [
   { id: 'b1', eyebrow: '每日推荐', title: '华语热歌精选', subtitle: '根据你的口味生成', colors: ['#FA2D48', '#7B2FF7'], playlistId: 'new-mix' },
@@ -253,6 +258,12 @@ export const newReleaseSongs = newReleaseAlbums.flatMap((releaseAlbum) =>
   releaseAlbum.tracks.map((track) => makeItem(releaseAlbum, track)));
 
 playlists.forEach((p, pi) => {
+  if (p.id === 'music-master-fixed') {
+    const fixedAlbum = albums.find((a) => a.id === 'music-master-fixed');
+    p.songs = fixedAlbum ? fixedAlbum.tracks.map((track) => makeItem(fixedAlbum, track)) : [];
+    p.minutes = Math.round(p.songs.reduce((s, x) => s + durToSec(x.track.dur), 0) / 60);
+    return;
+  }
   let h = hash(p.id);
   const n = 10 + (h % 5);
   const picks = [];
@@ -328,3 +339,5 @@ playlists.forEach((p) => { playlistById[p.id] = p; });
 
 export const rankById = {};
 ranks.forEach((r) => { rankById[r.id] = r; });
+
+export const videos = fixedVideos;

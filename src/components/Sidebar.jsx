@@ -7,7 +7,6 @@ const ONLINE_NAV = [
   { to: '/', label: '推荐', icon: '♪', end: true },
   { to: '/browse', label: '浏览', icon: '▦' },
   { to: '/radio', label: '电台', icon: '◉' },
-  { to: '/videos', label: 'MV 视频', icon: '▶' },
   { to: '/rank', label: '排行榜', icon: '△' },
   { to: '/search', label: '搜索', icon: '⌕' },
 ];
@@ -18,6 +17,7 @@ const LIBRARY_NAV = [
   { to: '/artists', label: '歌手', icon: '✻' },
   { to: '/albums', label: '专辑', icon: '◎' },
   { to: '/songs', label: '歌曲', icon: '♫' },
+  { to: '/videos', label: 'MV', icon: '▶' },
   { to: '/local', label: '本地音乐', icon: '⬇' },
 ];
 

@@ -49,7 +49,6 @@
 │   │   ├── Search.jsx        # 搜索：API 在线结果 + 本地曲库结果
 │   │   └── NowPlaying.jsx    # 沉浸式播放页：旋转唱片、滚动歌词、动态背景
 │   └── styles/               # base（tokens）/ layout / components / pages
-├── legacy/                   # 迁移前的单页原型（CDN React + Babel），仅存档
 └── docs/
 ```
 

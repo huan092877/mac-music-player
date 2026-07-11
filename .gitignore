@@ -7,6 +7,7 @@ dist/
 
 # macOS
 .DS_Store
+.thumbnail
 .AppleDouble
 .LSOverride
 
@@ -34,3 +35,6 @@ out/
 # Cache
 .cache/
 *.tsbuildinfo
+
+# Local media assets (too large for git)
+public/media/

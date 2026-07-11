@@ -76,6 +76,25 @@ export default function Browse() {
 
       <section className="gm-section">
         <div className="section-head">
+          <h3>MV</h3>
+          <Link className="gm-link" to="/videos">查看全部 ›</Link>
+        </div>
+        <div className="gm-video-grid compact">
+          {videos.slice(0, 4).map((video) => (
+            <Link key={video.id} to="/videos" className="gm-video-card">
+              <span className="video-thumb">
+                <img src={video.poster} alt="" loading="eager" draggable={false} />
+                <span className="video-play">{video.configured === false ? '!' : '▶'}</span>
+              </span>
+              <strong>{video.title}</strong>
+              <small>{video.configured === false ? '资源未配置' : `${video.artist} · 本地视频`}</small>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="gm-section">
+        <div className="section-head">
           <h3>电台</h3>
           <Link className="gm-link" to="/radio">查看全部 ›</Link>
         </div>
@@ -90,25 +109,6 @@ export default function Browse() {
               </div>
               <span className="station-play">▶</span>
             </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="gm-section">
-        <div className="section-head">
-          <h3>MV 视频</h3>
-          <Link className="gm-link" to="/videos">查看全部 ›</Link>
-        </div>
-        <div className="gm-video-grid compact">
-          {videos.slice(0, 4).map((item) => (
-            <Link key={item.id} to="/videos" className="gm-video-card">
-              <span className="video-thumb">
-                <img src={item.poster} alt="" draggable={false} />
-                <span className="video-play">▶</span>
-              </span>
-              <strong>{item.title}</strong>
-              <small>{item.artist}</small>
-            </Link>
           ))}
         </div>
       </section>

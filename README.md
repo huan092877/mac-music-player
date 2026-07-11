@@ -54,8 +54,6 @@ cd server && npm install && npm start   # 默认 http://localhost:3001
 
 分层：`core/`（曲库 / API / 播放引擎 / 取色 / 识曲）→ `store/`（播放 / 用户状态）→ `components/` + `pages/`（UI）。详见 `docs/ARCHITECTURE.md`。
 
-`legacy/` 目录保留了迁移前的单页原型，仅作存档。
-
 ## 后续可补充方向
 
 | 优先级 | 方向 | 说明 |
