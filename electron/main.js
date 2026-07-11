@@ -1,7 +1,39 @@
-const { app, BrowserWindow, dialog, ipcMain } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, nativeImage } = require('electron');
 const path = require('path');
 
 const isMac = process.platform === 'darwin';
+const PROTOCOL = 'cookie-music';
+const appIconPath = path.join(__dirname, '..', 'assets', 'app-icon.png');
+const appIcon = nativeImage.createFromPath(appIconPath);
+
+let mainWindow = null;
+let pendingDeepLink = null;
+
+const gotTheLock = app.requestSingleInstanceLock();
+if (!gotTheLock) {
+  app.quit();
+}
+
+function focusMainWindow() {
+  if (!mainWindow) return;
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+}
+
+function handleDeepLink(_url) {
+  focusMainWindow();
+}
+
+function registerProtocol() {
+  if (process.defaultApp) {
+    if (process.argv.length >= 2) {
+      app.setAsDefaultProtocolClient(PROTOCOL, process.execPath, [path.resolve(process.argv[1])]);
+      return;
+    }
+  }
+  app.setAsDefaultProtocolClient(PROTOCOL);
+}
 
 function createMainWindow() {
   const win = new BrowserWindow({
@@ -14,6 +46,7 @@ function createMainWindow() {
     titleBarStyle: isMac ? 'hiddenInset' : 'default',
     trafficLightPosition: { x: 16, y: 16 },
     backgroundColor: '#08080a',
+    icon: appIcon,
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -33,10 +66,36 @@ function createMainWindow() {
     win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
   }
 
+  mainWindow = win;
   return win;
 }
 
+if (gotTheLock) {
+  registerProtocol();
+
+  app.on('second-instance', (_event, argv) => {
+    const url = argv.find((arg) => arg.startsWith(`${PROTOCOL}://`));
+    if (url) handleDeepLink(url);
+    focusMainWindow();
+  });
+
+  if (isMac) {
+    app.on('open-url', (event, url) => {
+      event.preventDefault();
+      if (app.isReady()) {
+        handleDeepLink(url);
+      } else {
+        pendingDeepLink = url;
+      }
+    });
+  }
+}
+
 app.whenReady().then(() => {
+  if (isMac && !appIcon.isEmpty()) {
+    app.dock.setIcon(appIcon);
+  }
+
   ipcMain.handle('music:pick-local-files', async () => {
     const result = await dialog.showOpenDialog({
       properties: ['openFile', 'multiSelections'],
@@ -48,6 +107,12 @@ app.whenReady().then(() => {
   });
 
   createMainWindow();
+
+  const startupUrl = process.argv.find((arg) => arg.startsWith(`${PROTOCOL}://`));
+  if (startupUrl || pendingDeepLink) {
+    handleDeepLink(startupUrl || pendingDeepLink);
+    pendingDeepLink = null;
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createMainWindow();

@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+
 export default defineConfig({
   plugins: [react()],
-  // Electron 通过 file:// 加载 dist/index.html，必须用相对路径
-  base: './',
+  // Electron 用相对路径；GitHub Pages 用仓库子路径
+  base: isGitHubPages ? '/mac-music-player/' : './',
   build: {
     outDir: 'dist',
   },
