@@ -1,0 +1,17 @@
+{
+  "name": "cookie-music-api-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cookie Music 的 API 聚合中间层：把 Meting API 转成客户端契约。",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

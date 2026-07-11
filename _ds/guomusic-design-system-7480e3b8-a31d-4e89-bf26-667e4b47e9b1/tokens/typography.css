@@ -1,0 +1,40 @@
+/* ============================================================
+   GuoMusic — Typography tokens (SF Pro scale)
+   Native SF Pro on Apple platforms, Inter fallback elsewhere.
+   ============================================================ */
+
+:root {
+  /* ---- Families ---- */
+  --font-sans: -apple-system, "SF Pro Display", "SF Pro Text", BlinkMacSystemFont,
+               "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-text: -apple-system, "SF Pro Text", BlinkMacSystemFont,
+               "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, monospace;
+
+  /* Tabular figures for durations / progress / counts */
+  --num-tabular: "tnum" 1, "lnum" 1; /* @kind font */
+
+  /* ---- Weights ---- */
+  --w-regular:  400; /* @kind font */
+  --w-medium:   500; /* @kind font */
+  --w-semibold: 600; /* @kind font */
+  --w-bold:     700; /* @kind font */
+  --w-heavy:    800; /* @kind font */
+
+  /* ---- Type scale (SF Pro semantic ramp) ---- */
+  /* Oversized display — used in full-screen Now Playing / hero headers */
+  --fs-display:   56px;  --tr-display:  -0.025em;  --lh-display:  1.04; /* @kind font */
+  --fs-hero:      40px;  --tr-hero:     -0.022em;  --lh-hero:     1.06; /* @kind font */
+
+  --fs-large-title: 34px; --tr-large-title: -0.02em; --lh-large-title: 1.06; /* @kind font */
+  --fs-title-1:   28px;  --tr-title-1:  -0.018em;  --lh-title-1:  1.10; /* @kind font */
+  --fs-title-2:   22px;  --tr-title-2:  -0.015em;  --lh-title-2:  1.18; /* @kind font */
+  --fs-title-3:   20px;  --tr-title-3:  -0.012em;  --lh-title-3:  1.22; /* @kind font */
+  --fs-headline:  17px;  --tr-headline: -0.011em;  --lh-headline: 1.29; /* @kind font */
+  --fs-body:      17px;  --tr-body:     -0.011em;  --lh-body:     1.41; /* @kind font */
+  --fs-callout:   16px;  --tr-callout:  -0.009em;  --lh-callout:  1.31; /* @kind font */
+  --fs-subhead:   15px;  --tr-subhead:  -0.006em;  --lh-subhead:  1.33; /* @kind font */
+  --fs-footnote:  13px;  --tr-footnote: 0em;       --lh-footnote: 1.38; /* @kind font */
+  --fs-caption:   12px;  --tr-caption:  0.002em;   --lh-caption:  1.33; /* @kind font */
+  --fs-caption-2: 11px;  --tr-caption-2:0.006em;   --lh-caption-2:1.18; /* @kind font */
+}

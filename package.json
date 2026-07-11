@@ -1,0 +1,24 @@
+{
+  "name": "cookie-music",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cookie Music — a QQ-Music-style macOS music player client.",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "app:dev": "VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "preview:web": "vite preview"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.3",
+    "electron": "^31.7.7",
+    "vite": "^8.1.3"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.4"
+  }
+}

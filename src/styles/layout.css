@@ -1,0 +1,247 @@
+/* Cookie Music — 客户端外壳布局（QQ 音乐式三段结构） */
+
+.gm-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: 1fr var(--playerbar-h);
+  grid-template-areas:
+    'sidebar main'
+    'player player';
+  /* 固定为视口高度：内容再多也只在 .gm-main 内滚动，播放栏永远钉在底部 */
+  height: 100vh;
+  overflow: hidden;
+  background: var(--dyn-gradient);
+  background-attachment: fixed;
+  transition: background 0.8s ease;
+}
+
+/* ---------- 侧边栏 ---------- */
+
+.gm-sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-sidebar);
+  backdrop-filter: blur(30px) saturate(1.2);
+  -webkit-backdrop-filter: blur(30px) saturate(1.2);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+  /* macOS 无边框窗口：顶部区域可拖动 */
+  -webkit-app-region: drag;
+}
+
+.gm-traffic-space {
+  height: 38px;
+  flex: 0 0 auto;
+}
+
+.gm-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 18px 14px;
+  font-size: 17px;
+  letter-spacing: 0.2px;
+}
+
+.logo-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--dyn-primary), var(--dyn-primary-dark));
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--dyn-primary) 55%, transparent);
+}
+
+.gm-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 10px 20px;
+  -webkit-app-region: no-drag;
+}
+
+.gm-nav-group {
+  margin-bottom: 18px;
+}
+
+.gm-nav-title {
+  padding: 8px 10px 6px;
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 1px;
+}
+
+.gm-nav-title.with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gm-nav-title.with-action button {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.gm-nav-title.with-action button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.gm-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.gm-nav-item.empty {
+  width: 100%;
+}
+
+.gm-nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.gm-nav-item.active {
+  background: color-mix(in srgb, var(--dyn-primary) 22%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.nav-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  flex: 0 0 auto;
+}
+
+.nav-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 主区域 ---------- */
+
+.gm-main-col {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* 关键：允许 grid 子项收缩到视口内，滚动才会发生在 .gm-main 上 */
+  min-height: 0;
+}
+
+.gm-topbar {
+  height: var(--topbar-h);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  gap: 16px;
+  -webkit-app-region: drag;
+}
+
+.gm-no-drag,
+.gm-no-drag * {
+  -webkit-app-region: no-drag;
+}
+
+.gm-topbar-left,
+.gm-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gm-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding: 4px 28px 30px;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* 主内容区常驻滚动条（滑轮） */
+.gm-main::-webkit-scrollbar {
+  width: 10px;
+}
+
+.gm-main::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-main);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.gm-main::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-main-hover);
+  background-clip: padding-box;
+}
+
+/* 路由切换进场动画 */
+.gm-route {
+  animation: page-in 0.32s var(--ease);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gm-page {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.gm-page-title {
+  font-size: 24px;
+  margin: 14px 0 18px;
+}
+
+.gm-page-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 18px;
+}
+
+.gm-page-title-row .gm-page-title {
+  margin: 0;
+}
+
+/* ---------- 底部播放栏 ---------- */
+
+.gm-playerbar {
+  grid-area: player;
+  position: relative;
+  background: var(--surface-player);
+  backdrop-filter: blur(30px) saturate(1.3);
+  -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  border-top: 1px solid var(--border);
+  z-index: 40;
+}

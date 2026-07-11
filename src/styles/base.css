@@ -1,0 +1,155 @@
+/* Cookie Music — 基础 tokens 与重置 */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d0d12;
+  --bg-elev: #16161d;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f2f2f6;
+  --text-2: rgba(242, 242, 246, 0.62);
+  --text-3: rgba(242, 242, 246, 0.38);
+
+  --surface-sidebar: rgba(10, 10, 14, 0.55);
+  --surface-player: rgba(12, 12, 17, 0.82);
+  --surface-input: rgba(255, 255, 255, 0.05);
+  --surface-card: rgba(255, 255, 255, 0.04);
+  --track-fill: rgba(255, 255, 255, 0.16);
+  --scrollbar: rgba(255, 255, 255, 0.14);
+  --scrollbar-hover: rgba(255, 255, 255, 0.24);
+  --scrollbar-main: rgba(255, 255, 255, 0.18);
+  --scrollbar-main-hover: rgba(255, 255, 255, 0.32);
+  --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.5);
+  --thumb: #ffffff;
+
+  /* 动态配色：由 theme.js 根据当前歌曲刷新 */
+  --dyn-primary: #fa2d48;
+  --dyn-primary-dark: #c01d36;
+  --dyn-gradient: linear-gradient(135deg, #2a1020 0%, #14101e 55%, #0a0a12 100%);
+  --np-fallback-bg: #0a0a0f;
+
+  --sidebar-w: 210px;
+  --topbar-h: 60px;
+  --playerbar-h: 76px;
+
+  --radius: 12px;
+  --ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f1f6;
+  --bg-elev: #ffffff;
+  --bg-hover: rgba(20, 16, 28, 0.05);
+  --bg-active: rgba(20, 16, 28, 0.09);
+  --border: rgba(20, 16, 28, 0.1);
+  --text: #1c1a22;
+  --text-2: rgba(28, 26, 34, 0.62);
+  --text-3: rgba(28, 26, 34, 0.4);
+
+  --surface-sidebar: rgba(255, 255, 255, 0.72);
+  --surface-player: rgba(255, 255, 255, 0.86);
+  --surface-input: rgba(20, 16, 28, 0.04);
+  --surface-card: rgba(20, 16, 28, 0.035);
+  --track-fill: rgba(20, 16, 28, 0.14);
+  --scrollbar: rgba(20, 16, 28, 0.16);
+  --scrollbar-hover: rgba(20, 16, 28, 0.28);
+  --scrollbar-main: rgba(20, 16, 28, 0.18);
+  --scrollbar-main-hover: rgba(20, 16, 28, 0.3);
+  --shadow-modal: 0 24px 64px rgba(40, 28, 60, 0.18);
+  --thumb: #ffffff;
+
+  --dyn-primary: #e11d48;
+  --dyn-primary-dark: #be123c;
+  --dyn-gradient: linear-gradient(135deg, #f7e8ef 0%, #efe8f6 50%, #f4f1f6 100%);
+  --np-fallback-bg: #ebe6f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+input[type='text'], input:not([type]) {
+  user-select: text;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 统一的滑块（进度条 / 音量条） */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right,
+    var(--dyn-primary) 0%, var(--dyn-primary) var(--fill, 0%),
+    var(--track-fill) var(--fill, 0%), var(--track-fill) 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--thumb);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.15s var(--ease), transform 0.15s var(--ease);
+}
+
+input[type='range']:hover::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}

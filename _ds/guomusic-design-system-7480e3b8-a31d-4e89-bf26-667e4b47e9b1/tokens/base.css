@@ -1,0 +1,56 @@
+/* ============================================================
+   GuoMusic — base element styles + typography utility classes.
+   Lightweight reset + the SF Pro type ramp as ready-to-use classes.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+  color: var(--text-primary);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--brand-tint); }
+
+/* ---- Type ramp ---- */
+.gm-display     { font-family: var(--font-sans); font-size: var(--fs-display);     line-height: var(--lh-display);     letter-spacing: var(--tr-display);     font-weight: var(--w-heavy); }
+.gm-hero        { font-family: var(--font-sans); font-size: var(--fs-hero);        line-height: var(--lh-hero);        letter-spacing: var(--tr-hero);        font-weight: var(--w-bold); }
+.gm-large-title { font-family: var(--font-sans); font-size: var(--fs-large-title); line-height: var(--lh-large-title); letter-spacing: var(--tr-large-title); font-weight: var(--w-bold); }
+.gm-title-1     { font-family: var(--font-sans); font-size: var(--fs-title-1);     line-height: var(--lh-title-1);     letter-spacing: var(--tr-title-1);     font-weight: var(--w-bold); }
+.gm-title-2     { font-family: var(--font-sans); font-size: var(--fs-title-2);     line-height: var(--lh-title-2);     letter-spacing: var(--tr-title-2);     font-weight: var(--w-bold); }
+.gm-title-3     { font-family: var(--font-sans); font-size: var(--fs-title-3);     line-height: var(--lh-title-3);     letter-spacing: var(--tr-title-3);     font-weight: var(--w-semibold); }
+.gm-headline    { font-size: var(--fs-headline);  line-height: var(--lh-headline);  letter-spacing: var(--tr-headline);  font-weight: var(--w-semibold); }
+.gm-body        { font-size: var(--fs-body);      line-height: var(--lh-body);      letter-spacing: var(--tr-body);      font-weight: var(--w-regular); }
+.gm-callout     { font-size: var(--fs-callout);   line-height: var(--lh-callout);   letter-spacing: var(--tr-callout);   font-weight: var(--w-regular); }
+.gm-subhead     { font-size: var(--fs-subhead);   line-height: var(--lh-subhead);   letter-spacing: var(--tr-subhead);   font-weight: var(--w-regular); }
+.gm-footnote    { font-size: var(--fs-footnote);  line-height: var(--lh-footnote);  letter-spacing: var(--tr-footnote);  font-weight: var(--w-regular); }
+.gm-caption     { font-size: var(--fs-caption);   line-height: var(--lh-caption);   letter-spacing: var(--tr-caption);   font-weight: var(--w-regular); }
+
+.gm-secondary { color: var(--text-secondary); }
+.gm-tertiary  { color: var(--text-tertiary); }
+.gm-tnum      { font-feature-settings: var(--num-tabular); font-variant-numeric: tabular-nums; }
+
+/* Gradient text using the brand accent */
+.gm-accent-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reusable glass surface */
+.gm-glass {
+  background: var(--material-regular);
+  -webkit-backdrop-filter: var(--blur-regular);
+  backdrop-filter: var(--blur-regular);
+}

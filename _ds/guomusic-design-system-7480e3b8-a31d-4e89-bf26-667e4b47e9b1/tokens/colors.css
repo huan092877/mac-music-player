@@ -1,0 +1,97 @@
+/* ============================================================
+   GuoMusic — Color tokens
+   Dark-first, light secondary. iOS system color values are used
+   for neutrals; the brand gradient is the signature accent.
+   ============================================================ */
+
+:root {
+  /* ---- Brand: signature rose→pink gradient ---- */
+  --brand-rose:        #FA2D48;  /* magenta-rose, primary anchor */
+  --brand-pink:        #FB5C74;  /* pink */
+  --brand-coral:       #FC6A6F;  /* warm pink-orange extension */
+  --brand-gradient:    linear-gradient(135deg, #FA2D48 0%, #FB5C74 100%); /* @kind color */
+  --brand-gradient-warm: linear-gradient(135deg, #FA2D48 0%, #FC6A6F 60%, #FF8A5B 100%); /* @kind color */
+  --brand-tint:        rgba(250, 45, 72, 0.16);  /* low-alpha brand wash */
+
+  /* ---- Accent: defaults to brand, overridden per-album at runtime ---- */
+  --accent:            var(--brand-rose);
+  --accent-2:          var(--brand-pink);
+  --accent-gradient:   var(--brand-gradient); /* @kind color */
+
+  /* ---- Neutrals (absolute) ---- */
+  --black:    #000000;
+  --white:    #FFFFFF;
+  --gray-900: #0A0A0B;
+  --gray-850: #141416;
+  --gray-800: #1C1C1E;
+  --gray-750: #242426;
+  --gray-700: #2C2C2E;
+  --gray-650: #3A3A3C;
+  --gray-500: #636366;
+  --gray-400: #8E8E93;
+  --gray-300: #AEAEB2;
+  --gray-200: #C7C7CC;
+  --gray-100: #E5E5EA;
+  --gray-50:  #F2F2F7;
+
+  /* ---- Semantic status ---- */
+  --positive: #30D158;
+  --warning:  #FFD60A;
+  --negative: #FF453A;
+  --info:     #0A84FF;
+
+  /* ============= DARK THEME (default) ============= */
+  --bg:               #000000;          /* app canvas */
+  --bg-raised:        #1C1C1E;          /* sheets, grouped bg */
+  --surface:          #1C1C1E;          /* card */
+  --surface-2:        #2C2C2E;          /* nested / hover card */
+  --surface-3:        #3A3A3C;          /* control track */
+
+  --text-primary:     #FFFFFF;
+  --text-secondary:   rgba(235, 235, 245, 0.60);
+  --text-tertiary:    rgba(235, 235, 245, 0.30);
+  --text-quaternary:  rgba(235, 235, 245, 0.18);
+  --text-on-accent:   #FFFFFF;
+
+  --separator:        rgba(84, 84, 88, 0.55);   /* opaque-ish hairline */
+  --separator-opaque: #38383A;
+
+  /* Glass materials — sit over content with backdrop-filter blur */
+  --material-thick:   rgba(28, 28, 30, 0.80);
+  --material-regular: rgba(28, 28, 30, 0.62);
+  --material-thin:    rgba(40, 40, 42, 0.48);
+  --material-chrome:  rgba(20, 20, 22, 0.72);   /* nav bars / tab bars */
+
+  --fill-quaternary:  rgba(118, 118, 128, 0.18); /* control fills */
+  --fill-tertiary:    rgba(118, 118, 128, 0.24);
+  --fill-secondary:   rgba(118, 118, 128, 0.32);
+  --fill-primary:     rgba(118, 118, 128, 0.40);
+}
+
+/* ============= LIGHT THEME ============= */
+[data-theme="light"] {
+  --bg:               #FFFFFF;
+  --bg-raised:        #F2F2F7;
+  --surface:          #FFFFFF;
+  --surface-2:        #F2F2F7;
+  --surface-3:        #E5E5EA;
+
+  --text-primary:     #000000;
+  --text-secondary:   rgba(60, 60, 67, 0.60);
+  --text-tertiary:    rgba(60, 60, 67, 0.30);
+  --text-quaternary:  rgba(60, 60, 67, 0.18);
+  --text-on-accent:   #FFFFFF;
+
+  --separator:        rgba(60, 60, 67, 0.29);
+  --separator-opaque: #C6C6C8;
+
+  --material-thick:   rgba(255, 255, 255, 0.86);
+  --material-regular: rgba(248, 248, 250, 0.70);
+  --material-thin:    rgba(255, 255, 255, 0.55);
+  --material-chrome:  rgba(249, 249, 251, 0.80);
+
+  --fill-quaternary:  rgba(118, 118, 128, 0.08);
+  --fill-tertiary:    rgba(118, 118, 128, 0.12);
+  --fill-secondary:   rgba(118, 118, 128, 0.16);
+  --fill-primary:     rgba(118, 118, 128, 0.20);
+}
