@@ -188,43 +188,99 @@ app.post('/api/media-source', async (req, res) => {
   }
 });
 
-// 3. 歌词接口（GET /api/lyric）—— Meting type=lrc 直接返回 LRC 文本
-// 公开节点的 lrc 调用需要 auth 签名，优先使用搜索结果里带签名的 lrc 地址（lrc 参数透传）
+/** 网易云官方歌词（含翻译）。tv=1 才会返回 tlyric。 */
+async function fetchNeteaseLyric(id) {
+  const response = await fetch(
+    `https://music.163.com/api/song/lyric?id=${id}&lv=1&tv=1&kv=1&rv=1`,
+    { headers: NETEASE_HEADERS },
+  );
+  const data = await response.json();
+  return {
+    lyric: data.lrc?.lyric || '',
+    translation: data.tlyric?.lyric || data.romalrc?.lyric || '',
+  };
+}
+
+/** QQ 音乐歌词（含翻译）。id 一般是 songmid。 */
+async function fetchTencentLyric(songmid) {
+  if (!songmid) return { lyric: '', translation: '' };
+  const url = `https://c.y.qq.com/lyric/fcgi-bin/fcg_query_lyric_new.fcg?songmid=${encodeURIComponent(songmid)}&g_tk=5381&loginUin=0&hostUin=0&format=json&inCharset=utf8&outCharset=utf-8&notice=0&platform=yqq&needNewCode=0&nobase64=1`;
+  const response = await fetch(url, {
+    headers: {
+      Referer: 'https://y.qq.com/',
+      'User-Agent': 'Mozilla/5.0',
+    },
+  });
+  const text = await response.text();
+  // 偶发 JSONP：MusicJsonCallback({...})
+  const jsonText = text.replace(/^[^{[]+/, '').replace(/[^}\]]+$/, '');
+  let data = {};
+  try {
+    data = JSON.parse(jsonText || text);
+  } catch (e) {
+    return { lyric: '', translation: '' };
+  }
+  return {
+    lyric: data.lyric || '',
+    translation: data.trans || data.tlyric || '',
+  };
+}
+
+/** 从 Meting 文本/JSON 里拆出原文与翻译 */
+function parseMetingLyricPayload(text) {
+  let lyric = text;
+  let translation = '';
+  try {
+    const parsed = JSON.parse(text);
+    if (typeof parsed === 'string') {
+      lyric = parsed;
+    } else if (parsed && typeof parsed === 'object') {
+      lyric = parsed.lyric || parsed.lrc || parsed.lrc?.lyric || '';
+      translation = parsed.translation || parsed.tlyric || parsed.trans
+        || parsed.lrc?.translation || '';
+      if (typeof lyric === 'object') lyric = lyric.lyric || '';
+    }
+  } catch (e) {
+    lyric = text;
+  }
+  return { lyric: String(lyric || ''), translation: String(translation || '') };
+}
+
+// 3. 歌词接口（GET /api/lyric）—— 优先返回原文 + 翻译
+// 公开节点的 lrc 调用需要 auth 签名，可用 lrc 参数透传签名地址作原文兜底
 app.get('/api/lyric', async (req, res) => {
   const { id, platform, lrc } = req.query;
   if (!id && !lrc) return res.status(400).json({ error: '缺少歌曲 id' });
   const server = toServer(platform);
 
   try {
-    // 网易云：无签名 lrc 时走官方歌词接口
-    if (server === 'netease' && id && !lrc) {
-      const response = await fetch(
-        `https://music.163.com/api/song/lyric?id=${id}&lv=1&kv=1`,
-        { headers: NETEASE_HEADERS },
-      );
-      const data = await response.json();
-      return res.json({
-        lyric: data.lrc?.lyric || '',
-        translation: data.tlyric?.lyric || '',
-      });
+    // 网易云：始终走官方接口，才能拿到翻译（不依赖 Meting 签名 lrc）
+    if (server === 'netease' && id) {
+      const result = await fetchNeteaseLyric(id);
+      if (result.lyric) return res.json(result);
     }
 
-    const lyricUrl = lrc && lrc.startsWith(METING_API_URL)
+    // QQ 音乐：官方接口带 trans 翻译字段
+    if (server === 'tencent' && id) {
+      const result = await fetchTencentLyric(id);
+      if (result.lyric) return res.json(result);
+    }
+
+    const lyricUrl = lrc && String(lrc).startsWith(METING_API_URL)
       ? lrc
       : `${METING_API_URL}?server=${server}&type=lrc&id=${id}`;
     const response = await fetch(lyricUrl);
     const text = await response.text();
+    const result = parseMetingLyricPayload(text);
 
-    // 有的节点直接返回 LRC 文本，有的返回 { lyric: "..." }
-    let lyric = text;
-    try {
-      const parsed = JSON.parse(text);
-      lyric = parsed.lyric || parsed.lrc || '';
-    } catch (e) {
-      lyric = text;
+    // 网易云：Meting 只有原文时，再用官方接口补翻译
+    if (server === 'netease' && id && result.lyric && !result.translation) {
+      const official = await fetchNeteaseLyric(id).catch(() => null);
+      if (official?.translation) result.translation = official.translation;
+      if (!result.lyric && official?.lyric) result.lyric = official.lyric;
     }
 
-    res.json({ lyric, translation: '' });
+    res.json(result);
   } catch (error) {
     console.error('获取歌词报错:', error);
     res.status(500).json({ error: '获取歌词失败' });

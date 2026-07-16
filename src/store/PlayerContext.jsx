@@ -232,7 +232,7 @@ export function PlayerProvider({ children }) {
     audioDuration: audio.duration,
     seek: audio.seek,
     playQueue, playItem, togglePlay, next, prev, cyclePlayMode, setPlayMode,
-    setVolume, importFiles, removeLocalTrack, clearRecents,
+    setPlaying, setVolume, importFiles, removeLocalTrack, clearRecents,
     setQueueOpen, setNowPlayingOpen,
   };
 

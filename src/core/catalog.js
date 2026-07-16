@@ -1,4 +1,4 @@
-import { fixedSongs, fixedVideos } from './fixedMedia.js';
+import { fixedSongs, fixedVideos, videoAlbums } from './fixedMedia.js';
 
 /* Cookie Music — 本地推荐曲库
    歌手 / 专辑 / 曲目均为真实热门华语作品（演示用，在线播放请走搜索 API）。 */
@@ -341,3 +341,4 @@ export const rankById = {};
 ranks.forEach((r) => { rankById[r.id] = r; });
 
 export const videos = fixedVideos;
+export { videoAlbums };

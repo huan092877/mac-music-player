@@ -80,14 +80,15 @@ export default function Browse() {
           <Link className="gm-link" to="/videos">查看全部 ›</Link>
         </div>
         <div className="gm-video-grid compact">
-          {videos.slice(0, 4).map((video) => (
+          {videos.slice(0, 8).map((video) => (
             <Link key={video.id} to="/videos" className="gm-video-card">
               <span className="video-thumb">
                 <img src={video.poster} alt="" loading="eager" draggable={false} />
-                <span className="video-play">{video.configured === false ? '!' : '▶'}</span>
+                <span className="video-play">▶</span>
+                <span className="video-badge">{(video.format || 'mv').toUpperCase()}</span>
               </span>
               <strong>{video.title}</strong>
-              <small>{video.configured === false ? '资源未配置' : `${video.artist} · 本地视频`}</small>
+              <small>{video.album || video.artist} · 本地 MV</small>
             </Link>
           ))}
         </div>

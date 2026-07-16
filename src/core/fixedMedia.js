@@ -4958,19 +4958,8 @@ export const fixedSongs = [
   }
 ];
 
-export const fixedVideos = [
-  {
-    "id": "music-master-mv-01",
-    "title": "癡情男子漢",
-    "artist": "Music-master",
-    "url": "/media/music-master/videos/001-music-master-video.mp4",
-    "poster": "/media/posters/music-master.svg",
-    "sourcePath": "Music-master/癡情男子漢.mp4",
-    "format": "mp4",
-    "size": 14939940,
-    "configured": true
-  }
-];
+// MV 目录由 scripts/generateFixedVideos.js 扫描 public/media/videos 生成
+export { fixedVideos, videoAlbums } from './fixedVideos.generated.js';
 
 export const fixedCovers = [
   {

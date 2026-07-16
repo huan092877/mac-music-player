@@ -216,6 +216,60 @@ function AlbumCard({ albumData }) {
   );
 }
 
+function DailyRecommendation() {
+  const { playQueue } = usePlayer();
+  const today = React.useMemo(() => {
+    const now = new Date();
+    return `${now.getMonth() + 1}.${now.getDate()}`;
+  }, []);
+  const dailyItems = React.useMemo(() => {
+    const seeds = [
+      ...playlists[0].songs.slice(0, 4),
+      ...newReleaseSongs.slice(0, 3),
+      ...playlists[2].songs.slice(0, 2),
+    ];
+    const seen = new Set();
+    return seeds.filter((item) => {
+      const key = favKey(item);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).slice(0, 6);
+  }, []);
+
+  return (
+    <section className="daily-rec-card">
+      <div className="daily-rec-glow" />
+      <div className="daily-rec-main">
+        <span className="daily-kicker">DAILY MIX · {today}</span>
+        <h2>今日为你调好一杯歌</h2>
+        <p>把华语热歌、新歌首发和轻松听感揉在一起，打开就是今天的第一口旋律。</p>
+        <div className="daily-actions">
+          <button type="button" className="gm-pill primary" onClick={() => playQueue(dailyItems, 0)}>播放今日推荐 ▶</button>
+          <span>{dailyItems.length} 首 · 约 24 分钟</span>
+        </div>
+      </div>
+      <div className="daily-rec-stack">
+        {dailyItems.slice(0, 4).map((item, index) => (
+          <button
+            type="button"
+            key={`${favKey(item)}-${index}`}
+            className="daily-track"
+            onClick={() => playQueue(dailyItems, index)}
+          >
+            <Cover item={item} size={52} rounded={14} />
+            <span>
+              <strong>{item.track.title}</strong>
+              <small>{item.track.artist || item.album.artist}</small>
+            </span>
+            <em>{String(index + 1).padStart(2, '0')}</em>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function Discover() {
   const { playQueue } = usePlayer();
   const fallbackNewSongs = React.useMemo(() => newReleaseSongs.slice(0, 9), []);
@@ -245,6 +299,8 @@ export default function Discover() {
   return (
     <div className="gm-page">
       <Banner />
+
+      <DailyRecommendation />
 
       <GuessYouLike />
 

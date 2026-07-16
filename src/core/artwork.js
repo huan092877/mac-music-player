@@ -131,6 +131,7 @@ export function useArtwork(kind, name, title) {
       setUrl('');
       return undefined;
     }
+    setUrl(cache()[cacheKey] || '');
     let cancelled = false;
     getArtwork(kind, name, title).then((result) => {
       if (!cancelled) setUrl(result);

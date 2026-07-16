@@ -15,7 +15,7 @@ const DEFAULT_CONFIG = {
   endpoints: DEFAULT_ENDPOINTS,
   quality: 'standard',
   // 听歌识曲（AudD）默认 Token，可在设置里改成自己的
-  auddToken: '91f86770e95ef1f7aa5e1eb171e119e1',
+  auddToken: '5a30a8b33431e44089250b0a5fa3f12c',
 };
 
 function normalizeBaseUrl(baseUrl) {
@@ -173,9 +173,10 @@ export function parseLrc(lrc) {
   if (!lrc || typeof lrc !== 'string') return [];
   const timeTag = /\[(\d{1,2}):(\d{1,2})(?:[.:](\d{1,3}))?\]/g;
   const lines = [];
-  lrc.split('\n').forEach((raw) => {
+  lrc.split(/\r?\n/).forEach((raw) => {
     timeTag.lastIndex = 0;
     const text = raw.replace(timeTag, '').trim();
+    timeTag.lastIndex = 0;
     let match = timeTag.exec(raw);
     while (match) {
       const min = Number(match[1]);
@@ -189,33 +190,63 @@ export function parseLrc(lrc) {
   return lines.sort((a, b) => a.t - b.t);
 }
 
-/** 按时间戳把原文与翻译对齐（容差 0.5s） */
+/**
+ * 同一时间戳出现两行（常见于原文+译文写在同一 LRC）时，第二行当作翻译。
+ */
+export function coalesceSameTimestamp(lines) {
+  if (!lines?.length) return [];
+  const result = [];
+  lines.forEach((line) => {
+    const prev = result[result.length - 1];
+    if (prev && Math.abs(prev.t - line.t) < 0.08 && !prev.translation && line.text !== prev.text) {
+      prev.translation = line.text;
+      return;
+    }
+    result.push({ t: line.t, text: line.text, translation: line.translation || '' });
+  });
+  return result;
+}
+
+/** 按时间戳把原文与翻译对齐（容差 2s，兼容部分平台时间轴略偏） */
 export function mergeLyricTranslation(original, translation) {
   if (!original?.length) return [];
   if (!translation?.length) {
-    return original.map((line) => ({ ...line, translation: '' }));
+    return coalesceSameTimestamp(original);
   }
 
-  return original.map((line) => {
+  const merged = original.map((line) => {
     let best = null;
     let bestDiff = Infinity;
     translation.forEach((item) => {
       const diff = Math.abs(item.t - line.t);
-      if (diff < bestDiff && diff <= 0.5) {
+      if (diff < bestDiff && diff <= 2) {
         bestDiff = diff;
         best = item;
       }
     });
     return { ...line, translation: best?.text || '' };
   });
+
+  // 若独立翻译轨几乎没对上，再尝试“同时间戳双行”写法
+  if (!merged.some((line) => line.translation)) {
+    return coalesceSameTimestamp(original);
+  }
+  return merged;
 }
 
 /** 拉取并解析歌词；返回 [{ t, text, translation }]，失败或无歌词返回 null */
 export async function getParsedLyric(item) {
   const payload = await getLyric(item).catch(() => null);
   if (!payload) return null;
-  const lrc = payload.lyric || payload.lrc?.lyric || (typeof payload === 'string' ? payload : '');
-  const tlyric = payload.translation || payload.tlyric || payload.lrc?.translation || '';
+  const lrc = payload.lyric
+    || payload.lrc?.lyric
+    || (typeof payload.lrc === 'string' ? payload.lrc : '')
+    || (typeof payload === 'string' ? payload : '');
+  const tlyric = payload.translation
+    || payload.tlyric
+    || payload.trans
+    || payload.lrc?.translation
+    || '';
   const lines = mergeLyricTranslation(parseLrc(lrc), parseLrc(tlyric));
   return lines.length ? lines : null;
 }

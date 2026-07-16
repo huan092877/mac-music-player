@@ -210,6 +210,133 @@
 
 /* ---------- 新歌首发 ---------- */
 
+.daily-rec-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: 28px;
+  overflow: hidden;
+  padding: 28px;
+  margin: -4px 0 34px;
+  border: 1px solid color-mix(in srgb, var(--dyn-primary) 26%, var(--border));
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--dyn-primary) 30%, transparent), transparent 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+}
+
+.daily-rec-glow {
+  position: absolute;
+  right: -90px;
+  top: -90px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dyn-primary) 38%, transparent);
+  filter: blur(16px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.daily-rec-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.daily-kicker,
+.radio-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  color: color-mix(in srgb, var(--dyn-primary) 62%, var(--text));
+}
+
+.daily-rec-main h2,
+.radio-hero h2 {
+  max-width: 560px;
+  margin: 12px 0 10px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -1px;
+}
+
+.daily-rec-main p,
+.radio-hero p {
+  max-width: 560px;
+  color: var(--text-2);
+  line-height: 1.75;
+}
+
+.daily-actions,
+.radio-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.daily-actions span,
+.radio-hero-actions span {
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.daily-rec-stack {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+}
+
+.daily-track {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.075);
+  text-align: left;
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.daily-track:hover {
+  transform: translateX(4px);
+  border-color: color-mix(in srgb, var(--dyn-primary) 38%, transparent);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.daily-track span {
+  min-width: 0;
+}
+
+.daily-track strong,
+.daily-track small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.daily-track small {
+  margin-top: 3px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.daily-track em {
+  color: var(--text-3);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 800;
+}
+
 .gm-newsongs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -371,6 +498,106 @@
 
 /* ---------- 电台 ---------- */
 
+.gm-radio-page {
+  padding-top: 12px;
+}
+
+.radio-hero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  overflow: hidden;
+  min-height: 250px;
+  margin-bottom: 30px;
+  padding: 34px;
+  border-radius: 26px;
+  color: #fff;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+}
+
+.radio-hero::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.18), transparent 42%),
+    radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.28), transparent 24%);
+  pointer-events: none;
+}
+
+.radio-hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+.radio-hero p,
+.radio-hero-actions span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.radio-eyebrow {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.radio-hero-play {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #16161d;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.radio-hero-play:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.radio-orbit {
+  position: relative;
+  width: 220px;
+  min-width: 180px;
+  align-self: stretch;
+}
+
+.radio-orbit span {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.radio-orbit span:nth-child(1) {
+  right: 22px;
+  top: 12px;
+  width: 150px;
+  height: 150px;
+}
+
+.radio-orbit span:nth-child(2) {
+  right: 88px;
+  bottom: 18px;
+  width: 88px;
+  height: 88px;
+}
+
+.radio-orbit span:nth-child(3) {
+  right: 0;
+  bottom: 54px;
+  width: 58px;
+  height: 58px;
+}
+
+.radio-section-head {
+  align-items: flex-end;
+}
+
 .gm-station-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -382,45 +609,111 @@
 }
 
 .gm-station-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 22px 26px;
-  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
   text-align: left;
   color: #fff;
-  transition: transform 0.2s var(--ease), filter 0.2s;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s var(--ease), filter 0.2s, box-shadow 0.2s var(--ease);
+}
+
+.gm-station-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.28), transparent 25%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.16), transparent 46%);
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 .gm-station-card:hover {
   transform: translateY(-3px);
   filter: brightness(1.08);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.28);
 }
 
 .gm-station-card.tall {
-  padding: 30px 28px;
+  min-height: 250px;
+  padding: 28px;
+}
+
+.station-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
 }
 
 .gm-station-card strong {
   display: block;
-  font-size: 20px;
-  margin-bottom: 4px;
+  font-size: 24px;
+  margin-bottom: 6px;
 }
 
 .gm-station-card p {
-  font-size: 12.5px;
+  max-width: 320px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.82);
 }
 
 .station-live {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
   font-size: 11px;
   letter-spacing: 2px;
-  margin-bottom: 8px;
-  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.station-live.on {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.station-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.station-tags span {
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 12px;
+}
+
+.station-preview {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+}
+
+.station-preview span {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .station-play {
+  position: relative;
+  z-index: 1;
   width: 48px;
   height: 48px;
   flex: 0 0 auto;
@@ -437,6 +730,37 @@
 .gm-station-card:hover .station-play {
   transform: scale(1.1);
   background: rgba(255, 255, 255, 0.36);
+}
+
+.radio-footnote {
+  padding: 0 2px;
+}
+
+@media (max-width: 1100px) {
+  .daily-rec-card {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-hero {
+    min-height: auto;
+  }
+
+  .radio-orbit {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .daily-rec-card,
+  .radio-hero {
+    padding: 22px;
+  }
+
+  .gm-newsongs,
+  .gm-station-grid,
+  .gm-station-grid.full {
+    grid-template-columns: 1fr;
+  }
 }
 
 .gm-hint {
@@ -633,6 +957,154 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.mv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mv-convert-hint {
+  margin: -8px 0 20px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--dyn-primary) 28%, transparent);
+  background: color-mix(in srgb, var(--dyn-primary) 10%, transparent);
+}
+
+.mv-convert-hint code {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 12px;
+}
+
+.mv-search {
+  min-width: 200px;
+  width: 240px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-input);
+  color: var(--text);
+}
+
+.mv-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.mv-albums {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mv-album-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mv-album-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--bg-elev);
+}
+
+.mv-album-item span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mv-album-item strong {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mv-album-item small {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.mv-album-item:hover {
+  background: var(--bg-hover);
+}
+
+.mv-album-item.active {
+  border-color: color-mix(in srgb, var(--dyn-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--dyn-primary) 14%, transparent);
+}
+
+.mv-main {
+  min-width: 0;
+}
+
+.video-error {
+  color: #ff8a80 !important;
+  margin-top: 8px;
+}
+
+.video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gm-videos-page .video-badge {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .mv-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mv-albums {
+    position: static;
+    max-height: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .gm-video-player {
+    grid-template-columns: 1fr;
+  }
+
+  .gm-video-grid.compact {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ---------- 搜索分页 ---------- */
@@ -866,6 +1338,11 @@
   color: #fff;
   border-color: transparent;
   background: linear-gradient(135deg, var(--dyn-primary), var(--dyn-primary-dark));
+}
+
+.np-trans-toggle:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .np-lyrics {

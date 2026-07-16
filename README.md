@@ -20,6 +20,7 @@ QQ 音乐风格的 macOS 音乐播放器客户端：Electron + Vite + React，�
 - **最近播放**、**个人中心**（统计、搜索历史）
 
 ### 其他
+- **MV**：周杰伦本地专辑视频（按专辑浏览、搜索、连播；内嵌 MP4 播放）
 - **听歌识曲**（AudD API，顶栏 🎤）
 - **导入本地音乐**（mp3 / m4a / aac / wav / flac / ogg / opus）
 - **动态配色**：界面主色随当前歌曲封面变化
@@ -40,6 +41,19 @@ npm run app:dev    # 终端 2：Electron 连接 dev server
 # 在线 API 中间层（搜索 / 播放 / 歌词）
 cd server && npm install && npm start   # 默认 http://localhost:3001
 ```
+
+## 本地 MV（内嵌播放）
+
+资源放在 `public/media/videos/`。浏览器/Electron 内嵌 `<video>` 不支持 MKV，需先批量转为 MP4：
+
+```bash
+brew install ffmpeg          # 首次需要
+npm run videos:convert       # MKV → MP4，完成后自动扫描目录
+# 或一步到位：
+npm run videos:setup
+```
+
+新增视频后重新扫描：`npm run videos:scan`
 
 ## 在线音乐 API
 

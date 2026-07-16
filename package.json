@@ -9,9 +9,13 @@
     "build": "vite build",
     "start": "npm run build && electron .",
     "app:dev": "VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
-    "preview:web": "vite preview"
+    "preview:web": "vite preview",
+    "videos:scan": "node scripts/generateFixedVideos.js",
+    "videos:convert": "node scripts/convertVideosToMp4.js",
+    "videos:setup": "npm run videos:convert && npm run videos:scan"
   },
   "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@vitejs/plugin-react": "^6.0.3",
     "electron": "^31.7.7",
     "vite": "^8.1.3"

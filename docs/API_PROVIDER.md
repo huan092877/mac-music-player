@@ -70,11 +70,18 @@ GET /api/lyric?id=song-id&platform=api
 ```json
 {
   "lyric": "[00:00.00] line",
-  "translation": ""
+  "translation": "[00:00.00] translated line"
 }
 ```
 
-`NowPlaying` 会调用 `getParsedLyric()` 解析 LRC 时间轴并随播放滚动高亮；拿不到真实歌词时回退到演示歌词生成器。
+`NowPlaying` 会调用 `getParsedLyric()` 解析 LRC 时间轴并随播放滚动高亮；有 `translation`（译文 LRC）时在播放页显示「译」开关，按时间戳对齐原文与翻译。
+
+中间层实现：
+- **netease**：官方歌词接口（`tv=1`）返回 `lrc` + `tlyric`
+- **tencent**：QQ 歌词接口返回 `lyric` + `trans`
+- 其它平台：Meting `type=lrc`，若 JSON 含翻译字段则一并返回
+
+拿不到真实歌词时前端显示「暂无歌词」。
 
 ## 参考实现：Meting 聚合中间层
 
@@ -96,4 +103,4 @@ Platform 填 `netease` / `tencent` / `kugou`（不填或 `api` 默认走网易�
 中间层做的事：
 - `/api/search` ← Meting `type=search`，并把搜索阶段拿到的直链暂存到 `_url` 字段。
 - `/api/media-source` ← 优先复用 `_url`，否则用 `type=song&id=` 再解析一次真实直链。
-- `/api/lyric` ← Meting `type=lrc`，返回 LRC 文本。
+- `/api/lyric` ← 网易云/QQ 官方歌词（含翻译）优先，否则 Meting `type=lrc`。

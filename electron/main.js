@@ -1,5 +1,6 @@
-const { app, BrowserWindow, dialog, ipcMain, nativeImage } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, nativeImage, shell } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
 const isMac = process.platform === 'darwin';
 const PROTOCOL = 'cookie-music';
@@ -104,6 +105,21 @@ app.whenReady().then(() => {
       ],
     });
     return result.canceled ? [] : result.filePaths;
+  });
+
+  /** 把 /media/... 公共资源 URL 解析成磁盘绝对路径，并用系统默认播放器打开（支持 mkv） */
+  ipcMain.handle('music:open-media', async (_event, mediaUrl) => {
+    const rel = decodeURIComponent(String(mediaUrl || '').replace(/^\//, ''));
+    const candidates = [
+      path.join(__dirname, '..', 'public', rel),
+      path.join(__dirname, '..', 'dist', rel),
+    ];
+    const filePath = candidates.find((p) => fs.existsSync(p));
+    if (!filePath) {
+      return { ok: false, error: `文件不存在: ${rel}` };
+    }
+    const err = await shell.openPath(filePath);
+    return err ? { ok: false, error: err, path: filePath } : { ok: true, path: filePath };
   });
 
   createMainWindow();

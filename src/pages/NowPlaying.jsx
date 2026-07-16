@@ -163,12 +163,17 @@ export default function NowPlaying() {
           </div>
 
           <div className="np-lyrics-panel">
-            {hasTranslation && (
+            {lyrics.length > 0 && (
               <div className="np-lyrics-toolbar">
                 <button
                   type="button"
-                  className={`np-trans-toggle ${showTranslation ? 'on' : ''}`}
-                  title={showTranslation ? '隐藏翻译' : '显示翻译'}
+                  className={`np-trans-toggle ${showTranslation && hasTranslation ? 'on' : ''}`}
+                  disabled={!hasTranslation}
+                  title={
+                    hasTranslation
+                      ? (showTranslation ? '隐藏翻译' : '显示翻译')
+                      : '暂无翻译歌词'
+                  }
                   onClick={toggleTranslation}
                 >
                   译
