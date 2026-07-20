@@ -6,7 +6,7 @@ import { startRecording, recognize } from '../core/recognize.js';
 const RECORD_SECONDS = 8;
 
 /** 听歌识曲弹窗：录音 → AudD 识别 → 展示结果（可试听 / 跳应用内搜索） */
-export default function RecognizeModal({ open, onClose, onOpenSettings }) {
+export default function RecognizeModal({ open, onClose }) {
   const navigate = useNavigate();
   const [phase, setPhase] = React.useState('idle'); // idle | recording | processing | done | empty | error
   const [countdown, setCountdown] = React.useState(RECORD_SECONDS);
@@ -122,13 +122,11 @@ export default function RecognizeModal({ open, onClose, onOpenSettings }) {
         {!token && (
           <div className="recognize-body">
             <p className="modal-hint">
-              识别服务由 AudD 提供，需要先在设置里填入 AudD API Token
+              识别服务由 AudD 提供，默认读取 .env 的 VITE_AUDD_TOKEN
               （<a href="https://audd.io" target="_blank" rel="noreferrer">audd.io</a> 免费注册获取）。
             </p>
             <div className="modal-actions">
-              <button className="gm-pill primary" onClick={() => { onClose(); onOpenSettings(); }}>
-                去设置填 Token
-              </button>
+              <button className="gm-pill primary" onClick={onClose}>知道了</button>
             </div>
           </div>
         )}

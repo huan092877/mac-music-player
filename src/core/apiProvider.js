@@ -8,19 +8,30 @@ const DEFAULT_ENDPOINTS = {
 };
 
 const LS_KEY = 'gm-api-provider-config-v1';
-const DEFAULT_CONFIG = {
-  enabled: false,
-  baseUrl: '',
-  platform: 'api',
-  endpoints: DEFAULT_ENDPOINTS,
-  quality: 'standard',
-  // 听歌识曲（AudD）默认 Token，可在设置里改成自己的
-  auddToken: '5a30a8b33431e44089250b0a5fa3f12c',
-};
 
 function normalizeBaseUrl(baseUrl) {
   return String(baseUrl || '').trim().replace(/\/+$/, '');
 }
+
+function envValue(key, fallback = '') {
+  return String(import.meta.env?.[key] ?? fallback).trim();
+}
+
+function envFlag(key, fallback = true) {
+  const value = envValue(key);
+  if (!value) return fallback;
+  return ['1', 'true', 'yes', 'on'].includes(value.toLowerCase());
+}
+
+const DEFAULT_CONFIG = {
+  enabled: envFlag('VITE_API_ENABLED', true),
+  baseUrl: normalizeBaseUrl(envValue('VITE_API_BASE_URL', 'http://localhost:3001')),
+  platform: envValue('VITE_API_PLATFORM', 'netease') || 'netease',
+  endpoints: DEFAULT_ENDPOINTS,
+  quality: envValue('VITE_API_QUALITY', 'standard') || 'standard',
+  // 听歌识曲（AudD）默认 Token，可在设置里改成自己的
+  auddToken: envValue('VITE_AUDD_TOKEN', '5a30a8b33431e44089250b0a5fa3f12c'),
+};
 
 function joinUrl(baseUrl, path) {
   if (/^https?:\/\//i.test(path)) return path;
@@ -29,21 +40,32 @@ function joinUrl(baseUrl, path) {
   return `${normalizedBase}${normalizedPath}`;
 }
 
+function mergeConfig(saved = {}) {
+  const normalizedSavedBaseUrl = normalizeBaseUrl(saved.baseUrl);
+  const isLegacyBlankConfig = saved.enabled === false && !normalizedSavedBaseUrl;
+  if (isLegacyBlankConfig) return { ...DEFAULT_CONFIG };
+
+  return {
+    ...DEFAULT_CONFIG,
+    ...saved,
+    baseUrl: normalizedSavedBaseUrl || DEFAULT_CONFIG.baseUrl,
+    platform: String(saved.platform || DEFAULT_CONFIG.platform || 'netease').trim(),
+    quality: String(saved.quality || DEFAULT_CONFIG.quality || 'standard').trim(),
+    endpoints: { ...DEFAULT_ENDPOINTS, ...(saved.endpoints || {}) },
+    auddToken: String(saved.auddToken ?? DEFAULT_CONFIG.auddToken).trim(),
+  };
+}
+
 export function loadConfig() {
   try {
-    return { ...DEFAULT_CONFIG, ...(JSON.parse(localStorage.getItem(LS_KEY)) || {}) };
+    return mergeConfig(JSON.parse(localStorage.getItem(LS_KEY)) || {});
   } catch (e) {
     return { ...DEFAULT_CONFIG };
   }
 }
 
 export function saveConfig(config) {
-  const next = {
-    ...DEFAULT_CONFIG,
-    ...config,
-    baseUrl: normalizeBaseUrl(config.baseUrl),
-    endpoints: { ...DEFAULT_ENDPOINTS, ...(config.endpoints || {}) },
-  };
+  const next = mergeConfig(config);
   localStorage.setItem(LS_KEY, JSON.stringify(next));
   // 通知正在展示的页面（如搜索页）配置已变化，立即生效
   window.dispatchEvent(new CustomEvent('gm-api-config-changed'));

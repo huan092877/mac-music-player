@@ -39,7 +39,7 @@
 │   │   ├── QueueDrawer.jsx   # 右侧滑出播放队列
 │   │   ├── TrackList.jsx     # 通用歌曲列表（hover 播放、播放中跳动条）
 │   │   ├── Cover.jsx         # 封面（真实封面图或主题色渐变）
-│   │   └── SettingsModal.jsx # API 配置弹窗
+│   │   └── SettingsModal.jsx # 设置弹窗（外观主题）
 │   ├── pages/
 │   │   ├── Discover.jsx      # 推荐页：轮播 Banner、推荐歌单、新歌首发、热门专辑
 │   │   ├── Rank.jsx          # 排行榜：热歌/新歌/飙升/深夜

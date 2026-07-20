@@ -198,7 +198,7 @@ export default function NowPlaying() {
               ) : (
                 <div className="np-lyrics-empty">
                   {lyricLoading ? '正在加载歌词…'
-                    : !apiReady ? '请在设置中启用 API 以获取歌词'
+                    : !apiReady ? 'API 未就绪，请检查 .env 并重启客户端'
                       : '暂无歌词'}
                 </div>
               )}

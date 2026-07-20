@@ -38,6 +38,14 @@ function formatSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function mediaUrl(url) {
+  if (!url || !url.startsWith('/media/')) return url;
+  if (typeof window !== 'undefined' && window.location.protocol === 'file:') {
+    return `.${url}`;
+  }
+  return url;
+}
+
 function canPlayInApp(video) {
   if (!video?.url) return false;
   if (typeof video.inAppPlayable === 'boolean') return video.inAppPlayable;
@@ -68,7 +76,7 @@ function VideoCard({ video, active, onSelect, onDelete }) {
         }
       >
         <span className="video-thumb">
-          <img src={video.poster || '/media/posters/music-master.svg'} alt="" loading="lazy" draggable={false} />
+          <img src={mediaUrl(video.poster || '/media/posters/music-master.svg')} alt="" loading="lazy" draggable={false} />
           <span className="video-play">{playable ? '▶' : '…'}</span>
           <span className="video-badge">{inApp ? (video.format || 'mp4').toUpperCase() : '待转换'}</span>
         </span>
@@ -260,7 +268,7 @@ export default function Videos() {
               className={`mv-album-item ${albumFilter === album.name ? 'active' : ''}`}
               onClick={() => changeAlbum(album.name)}
             >
-              <img src={album.poster || '/media/posters/music-master.svg'} alt="" draggable={false} />
+              <img src={mediaUrl(album.poster || '/media/posters/music-master.svg')} alt="" draggable={false} />
               <span>
                 <strong>{album.label}</strong>
                 <small>{album.count} 首</small>
@@ -275,8 +283,8 @@ export default function Videos() {
               <video
                 ref={videoRef}
                 key={current.id}
-                src={current.url}
-                poster={current.poster}
+                src={mediaUrl(current.url)}
+                poster={mediaUrl(current.poster)}
                 controls
                 autoPlay
                 preload="metadata"

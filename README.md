@@ -12,7 +12,7 @@ QQ 音乐风格的 macOS 音乐播放器客户端：Electron + Vite + React，�
 ### 播放
 - **底部播放栏**：进度、音量、播放模式（循环 / 随机 / 单曲循环）、播放队列、我喜欢
 - **沉浸式播放页**：旋转封面、同步歌词与翻译、动态渐变背景
-- **内置曲库 / 本地文件**：启用 API 后自动搜索匹配音源与歌词
+- **内置曲库 / 本地文件**：默认 API 可用时自动搜索匹配音源与歌词
 
 ### 个人与收藏
 - **登录 / 注册**（本地账号，localStorage 持久化）
@@ -38,7 +38,7 @@ npm run start
 npm run dev        # 终端 1：Vite dev server
 npm run app:dev    # 终端 2：Electron 连接 dev server
 
-# 在线 API 中间层（搜索 / 播放 / 歌词）
+# 在线 API 中间层（搜索 / 播放 / 歌词，默认读取根目录 .env）
 cd server && npm install && npm start   # 默认 http://localhost:3001
 ```
 
@@ -57,10 +57,16 @@ npm run videos:setup
 
 ## 在线音乐 API
 
-点击右上角 ⚙ 设置：
-- **启用 API**，Base URL 填 `http://localhost:3001`
-- **Platform**：`netease` / `tencent` / `kugou`
-- **AudD Token**：听歌识曲（已内置默认 Token，可替换）
+项目已生成默认 `.env`，登录后即可直接搜索 / 播放在线音乐，无需用户手动配置。
+
+默认配置：
+- `VITE_API_ENABLED=true`
+- `VITE_API_BASE_URL=http://localhost:3001`
+- `VITE_API_PLATFORM=netease`
+- `PORT=3001`
+- `METING_API_URL=https://api.i-meto.com/meting/api`
+
+如果要切换平台或中间层地址，直接修改 `.env` 后重启 Vite / Electron 和 `server`。
 
 接口契约见 `docs/API_PROVIDER.md`。
 

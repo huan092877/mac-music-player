@@ -101,22 +101,6 @@ export const fixedVideos = [
   },
   {
     "id": "jay-mv-007",
-    "title": "伊斯坦堡",
-    "artist": "周杰伦",
-    "album": "JAY",
-    "albumOrder": 1,
-    "trackNo": 7,
-    "url": "/media/videos/01.JAY/07.%E4%BC%8A%E6%96%AF%E5%9D%A6%E5%A0%A1.mp4",
-    "poster": "/media/videos/01.JAY/jay.jpg",
-    "sourcePath": "videos/01.JAY/07.伊斯坦堡.mp4",
-    "format": "mp4",
-    "size": 14180814,
-    "configured": true,
-    "inAppPlayable": true,
-    "needsConvert": false
-  },
-  {
-    "id": "jay-mv-008",
     "title": "印地安老斑鸠",
     "artist": "周杰伦",
     "album": "JAY",
@@ -132,7 +116,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-009",
+    "id": "jay-mv-008",
     "title": "印地安老斑鸠(Live版)",
     "artist": "周杰伦",
     "album": "JAY",
@@ -148,7 +132,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-010",
+    "id": "jay-mv-009",
     "title": "龙卷风",
     "artist": "周杰伦",
     "album": "JAY",
@@ -164,7 +148,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-011",
+    "id": "jay-mv-010",
     "title": "反方向的钟",
     "artist": "周杰伦",
     "album": "JAY",
@@ -180,7 +164,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-012",
+    "id": "jay-mv-011",
     "title": "爱在西元前",
     "artist": "周杰伦",
     "album": "范特西",
@@ -196,7 +180,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-013",
+    "id": "jay-mv-012",
     "title": "爸我回来了",
     "artist": "周杰伦",
     "album": "范特西",
@@ -212,7 +196,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-014",
+    "id": "jay-mv-013",
     "title": "简单爱",
     "artist": "周杰伦",
     "album": "范特西",
@@ -228,7 +212,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-015",
+    "id": "jay-mv-014",
     "title": "忍者",
     "artist": "周杰伦",
     "album": "范特西",
@@ -244,7 +228,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-016",
+    "id": "jay-mv-015",
     "title": "开不了口",
     "artist": "周杰伦",
     "album": "范特西",
@@ -260,7 +244,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-017",
+    "id": "jay-mv-016",
     "title": "上海一九四三",
     "artist": "周杰伦",
     "album": "范特西",
@@ -276,7 +260,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-018",
+    "id": "jay-mv-017",
     "title": "对不起",
     "artist": "周杰伦",
     "album": "范特西",
@@ -286,13 +270,13 @@ export const fixedVideos = [
     "poster": "/media/videos/02.%E8%8C%83%E7%89%B9%E8%A5%BF/loadream.jpg",
     "sourcePath": "videos/02.范特西/07.对不起.mp4",
     "format": "mp4",
-    "size": 64420934,
+    "size": 28465035,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-019",
+    "id": "jay-mv-018",
     "title": "对不起(LIVE版)",
     "artist": "周杰伦",
     "album": "范特西",
@@ -308,7 +292,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-020",
+    "id": "jay-mv-019",
     "title": "威廉古堡",
     "artist": "周杰伦",
     "album": "范特西",
@@ -318,13 +302,13 @@ export const fixedVideos = [
     "poster": "/media/videos/02.%E8%8C%83%E7%89%B9%E8%A5%BF/loadream.jpg",
     "sourcePath": "videos/02.范特西/08.威廉古堡.mp4",
     "format": "mp4",
-    "size": 59237126,
+    "size": 31484067,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-021",
+    "id": "jay-mv-020",
     "title": "威廉古堡(LIVE版)",
     "artist": "周杰伦",
     "album": "范特西",
@@ -334,13 +318,13 @@ export const fixedVideos = [
     "poster": "/media/videos/02.%E8%8C%83%E7%89%B9%E8%A5%BF/loadream.jpg",
     "sourcePath": "videos/02.范特西/08.威廉古堡(LIVE版).mp4",
     "format": "mp4",
-    "size": 40607090,
+    "size": 21714118,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-022",
+    "id": "jay-mv-021",
     "title": "双截棍",
     "artist": "周杰伦",
     "album": "范特西",
@@ -356,7 +340,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-023",
+    "id": "jay-mv-022",
     "title": "安静",
     "artist": "周杰伦",
     "album": "范特西",
@@ -372,7 +356,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-024",
+    "id": "jay-mv-023",
     "title": "蜗牛",
     "artist": "周杰伦",
     "album": "范特西",
@@ -382,13 +366,13 @@ export const fixedVideos = [
     "poster": "/media/videos/02.%E8%8C%83%E7%89%B9%E8%A5%BF/loadream.jpg",
     "sourcePath": "videos/02.范特西/11.蜗牛.mp4",
     "format": "mp4",
-    "size": 64589782,
+    "size": 26163106,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-025",
+    "id": "jay-mv-024",
     "title": "你比从前快乐",
     "artist": "周杰伦",
     "album": "范特西",
@@ -404,7 +388,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-026",
+    "id": "jay-mv-025",
     "title": "世界末日",
     "artist": "周杰伦",
     "album": "范特西",
@@ -420,7 +404,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-027",
+    "id": "jay-mv-026",
     "title": "半兽人",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -430,13 +414,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/01.半兽人.mp4",
     "format": "mp4",
-    "size": 41585990,
+    "size": 33472863,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-028",
+    "id": "jay-mv-027",
     "title": "半岛铁盒",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -446,13 +430,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/02.半岛铁盒.mp4",
     "format": "mp4",
-    "size": 33652753,
+    "size": 29457396,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-029",
+    "id": "jay-mv-028",
     "title": "暗号",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -462,13 +446,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/03.暗号.mp4",
     "format": "mp4",
-    "size": 38212492,
+    "size": 33953593,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-030",
+    "id": "jay-mv-029",
     "title": "龙拳",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -478,13 +462,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/04.龙拳.mp4",
     "format": "mp4",
-    "size": 155717697,
+    "size": 92712305,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-031",
+    "id": "jay-mv-030",
     "title": "火车叼位去",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -494,13 +478,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/05.火车叼位去.mp4",
     "format": "mp4",
-    "size": 46096682,
+    "size": 36603958,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-032",
+    "id": "jay-mv-031",
     "title": "分裂",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -510,13 +494,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/06.分裂.mp4",
     "format": "mp4",
-    "size": 29980795,
+    "size": 25796293,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-033",
+    "id": "jay-mv-032",
     "title": "爷爷泡的茶",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -526,13 +510,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/07.爷爷泡的茶.mp4",
     "format": "mp4",
-    "size": 36974264,
+    "size": 29611792,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-034",
+    "id": "jay-mv-033",
     "title": "回到过去",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -542,13 +526,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/08.回到过去.mp4",
     "format": "mp4",
-    "size": 75275157,
+    "size": 53666263,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-035",
+    "id": "jay-mv-034",
     "title": "米兰的小铁匠",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -558,13 +542,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/09.米兰的小铁匠.mp4",
     "format": "mp4",
-    "size": 37776303,
+    "size": 30236911,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-036",
+    "id": "jay-mv-035",
     "title": "最后的战役",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -574,13 +558,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/10.最后的战役.mp4",
     "format": "mp4",
-    "size": 55538810,
+    "size": 45145920,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-037",
+    "id": "jay-mv-036",
     "title": "最后的战役(电影版)",
     "artist": "周杰伦",
     "album": "八度空间",
@@ -590,13 +574,13 @@ export const fixedVideos = [
     "poster": "/media/videos/03.%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%97%B4/loadream.jpg",
     "sourcePath": "videos/03.八度空间/10.最后的战役(电影版).mp4",
     "format": "mp4",
-    "size": 128973020,
+    "size": 108328942,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-038",
+    "id": "jay-mv-037",
     "title": "以父之名",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -606,13 +590,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/01.以父之名.mp4",
     "format": "mp4",
-    "size": 51411425,
+    "size": 42508062,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-039",
+    "id": "jay-mv-038",
     "title": "懦夫",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -622,13 +606,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/02.懦夫.mp4",
     "format": "mp4",
-    "size": 54676983,
+    "size": 39575593,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-040",
+    "id": "jay-mv-039",
     "title": "晴天",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -638,13 +622,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/03.晴天.mp4",
     "format": "mp4",
-    "size": 66318216,
+    "size": 53288349,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-041",
+    "id": "jay-mv-040",
     "title": "三年二班",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -654,13 +638,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/04.三年二班.mp4",
     "format": "mp4",
-    "size": 77757988,
+    "size": 61383858,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-042",
+    "id": "jay-mv-041",
     "title": "东风破",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -670,13 +654,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/05.东风破.mp4",
     "format": "mp4",
-    "size": 31930523,
+    "size": 30039007,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-043",
+    "id": "jay-mv-042",
     "title": "你听得到",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -686,13 +670,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/06.你听得到.mp4",
     "format": "mp4",
-    "size": 59161824,
+    "size": 42466018,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-044",
+    "id": "jay-mv-043",
     "title": "同一种调调",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -702,13 +686,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/07.同一种调调.mp4",
     "format": "mp4",
-    "size": 65099485,
+    "size": 47499532,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-045",
+    "id": "jay-mv-044",
     "title": "她的睫毛",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -718,13 +702,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/08.她的睫毛.mp4",
     "format": "mp4",
-    "size": 43853823,
+    "size": 33905850,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-046",
+    "id": "jay-mv-045",
     "title": "爱情悬崖",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -734,13 +718,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/09.爱情悬崖.mp4",
     "format": "mp4",
-    "size": 27751545,
+    "size": 25358021,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-047",
+    "id": "jay-mv-046",
     "title": "梯田",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -750,13 +734,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/10.梯田.mp4",
     "format": "mp4",
-    "size": 123254141,
+    "size": 80315708,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-048",
+    "id": "jay-mv-047",
     "title": "双刀",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -766,13 +750,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/11.双刀.mp4",
     "format": "mp4",
-    "size": 103745088,
+    "size": 71703003,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-049",
+    "id": "jay-mv-048",
     "title": "双刀(电影版)",
     "artist": "周杰伦",
     "album": "叶惠美",
@@ -782,13 +766,13 @@ export const fixedVideos = [
     "poster": "/media/videos/04.%E5%8F%B6%E6%83%A0%E7%BE%8E/loadream.jpg",
     "sourcePath": "videos/04.叶惠美/11.双刀(电影版).mp4",
     "format": "mp4",
-    "size": 810986960,
+    "size": 157843699,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-050",
+    "id": "jay-mv-049",
     "title": "我的地盘",
     "artist": "周杰伦",
     "album": "七里香",
@@ -804,7 +788,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-051",
+    "id": "jay-mv-050",
     "title": "七里香",
     "artist": "周杰伦",
     "album": "七里香",
@@ -820,7 +804,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-052",
+    "id": "jay-mv-051",
     "title": "借口",
     "artist": "周杰伦",
     "album": "七里香",
@@ -836,7 +820,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-053",
+    "id": "jay-mv-052",
     "title": "外婆",
     "artist": "周杰伦",
     "album": "七里香",
@@ -852,7 +836,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-054",
+    "id": "jay-mv-053",
     "title": "将军",
     "artist": "周杰伦",
     "album": "七里香",
@@ -868,7 +852,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-055",
+    "id": "jay-mv-054",
     "title": "搁浅",
     "artist": "周杰伦",
     "album": "七里香",
@@ -884,7 +868,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-056",
+    "id": "jay-mv-055",
     "title": "乱舞春秋",
     "artist": "周杰伦",
     "album": "七里香",
@@ -900,7 +884,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-057",
+    "id": "jay-mv-056",
     "title": "困兽之斗",
     "artist": "周杰伦",
     "album": "七里香",
@@ -916,7 +900,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-058",
+    "id": "jay-mv-057",
     "title": "园游会",
     "artist": "周杰伦",
     "album": "七里香",
@@ -932,7 +916,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-059",
+    "id": "jay-mv-058",
     "title": "止战之殇",
     "artist": "周杰伦",
     "album": "七里香",
@@ -948,7 +932,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-060",
+    "id": "jay-mv-059",
     "title": "夜曲",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -958,13 +942,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/01.夜曲.mp4",
     "format": "mp4",
-    "size": 89824828,
+    "size": 37130618,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-061",
+    "id": "jay-mv-060",
     "title": "蓝色风暴",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -974,13 +958,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/02.蓝色风暴.mp4",
     "format": "mp4",
-    "size": 113333596,
+    "size": 65197738,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-062",
+    "id": "jay-mv-061",
     "title": "发如雪",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -990,13 +974,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/03.发如雪.mp4",
     "format": "mp4",
-    "size": 86624369,
+    "size": 35630924,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-063",
+    "id": "jay-mv-062",
     "title": "黑色毛衣",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1006,13 +990,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/04.黑色毛衣.mp4",
     "format": "mp4",
-    "size": 73641689,
+    "size": 30054294,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-064",
+    "id": "jay-mv-063",
     "title": "四面楚歌",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1022,13 +1006,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/05.四面楚歌.mp4",
     "format": "mp4",
-    "size": 83982784,
+    "size": 35178816,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-065",
+    "id": "jay-mv-064",
     "title": "枫",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1038,13 +1022,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/06.枫.mp4",
     "format": "mp4",
-    "size": 91284631,
+    "size": 37228089,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-066",
+    "id": "jay-mv-065",
     "title": "浪漫手机",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1054,13 +1038,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/07.浪漫手机.mp4",
     "format": "mp4",
-    "size": 109515363,
+    "size": 47728815,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-067",
+    "id": "jay-mv-066",
     "title": "逆鳞",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1070,13 +1054,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/08.逆鳞.mp4",
     "format": "mp4",
-    "size": 98028296,
+    "size": 51907941,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-068",
+    "id": "jay-mv-067",
     "title": "麦芽糖",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1086,13 +1070,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/09.麦芽糖.mp4",
     "format": "mp4",
-    "size": 103248303,
+    "size": 64658850,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-069",
+    "id": "jay-mv-068",
     "title": "珊瑚海",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1102,13 +1086,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/10.珊瑚海.mp4",
     "format": "mp4",
-    "size": 39872612,
+    "size": 37276400,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-070",
+    "id": "jay-mv-069",
     "title": "漂移",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1118,13 +1102,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/11.漂移.mp4",
     "format": "mp4",
-    "size": 66763604,
+    "size": 27225296,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-071",
+    "id": "jay-mv-070",
     "title": "一路向北",
     "artist": "周杰伦",
     "album": "十一月的萧邦",
@@ -1134,13 +1118,13 @@ export const fixedVideos = [
     "poster": "/media/videos/06.%E5%8D%81%E4%B8%80%E6%9C%88%E7%9A%84%E8%90%A7%E9%82%A6/loadream.jpg",
     "sourcePath": "videos/06.十一月的萧邦/12.一路向北.mp4",
     "format": "mp4",
-    "size": 63705057,
+    "size": 27015870,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-072",
+    "id": "jay-mv-071",
     "title": "夜的第七章",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1150,13 +1134,13 @@ export const fixedVideos = [
     "poster": "/media/videos/07.%E4%BE%9D%E7%84%B6%E8%8C%83%E7%89%B9%E8%A5%BF/loadream.jpg",
     "sourcePath": "videos/07.依然范特西/01.夜的第七章.mp4",
     "format": "mp4",
-    "size": 77522739,
+    "size": 30230470,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-073",
+    "id": "jay-mv-072",
     "title": "夜的第七章(电影版)",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1172,7 +1156,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-074",
+    "id": "jay-mv-073",
     "title": "听妈妈的话",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1188,7 +1172,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-075",
+    "id": "jay-mv-074",
     "title": "千里之外",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1204,7 +1188,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-076",
+    "id": "jay-mv-075",
     "title": "千里之外(电影版)",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1214,13 +1198,13 @@ export const fixedVideos = [
     "poster": "/media/videos/07.%E4%BE%9D%E7%84%B6%E8%8C%83%E7%89%B9%E8%A5%BF/loadream.jpg",
     "sourcePath": "videos/07.依然范特西/03.千里之外(电影版).mp4",
     "format": "mp4",
-    "size": 85967461,
+    "size": 50088765,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-077",
+    "id": "jay-mv-076",
     "title": "本草纲目",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1236,7 +1220,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-078",
+    "id": "jay-mv-077",
     "title": "退后",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1252,7 +1236,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-079",
+    "id": "jay-mv-078",
     "title": "红模坊",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1268,7 +1252,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-080",
+    "id": "jay-mv-079",
     "title": "心雨",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1284,7 +1268,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-081",
+    "id": "jay-mv-080",
     "title": "白色风车",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1300,7 +1284,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-082",
+    "id": "jay-mv-081",
     "title": "迷迭香",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1316,7 +1300,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-083",
+    "id": "jay-mv-082",
     "title": "菊花台",
     "artist": "周杰伦",
     "album": "依然范特西",
@@ -1332,7 +1316,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-084",
+    "id": "jay-mv-083",
     "title": "牛仔很忙",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1348,7 +1332,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-085",
+    "id": "jay-mv-084",
     "title": "彩虹(大陆版)",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1358,13 +1342,13 @@ export const fixedVideos = [
     "poster": "/media/videos/08.%E6%88%91%E5%BE%88%E5%BF%99/loadream.jpg",
     "sourcePath": "videos/08.我很忙/02.彩虹(大陆版).mp4",
     "format": "mp4",
-    "size": 68029359,
+    "size": 26207328,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-086",
+    "id": "jay-mv-085",
     "title": "彩虹(台湾版)",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1380,7 +1364,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-087",
+    "id": "jay-mv-086",
     "title": "青花瓷",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1396,7 +1380,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-088",
+    "id": "jay-mv-087",
     "title": "阳光宅男",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1412,7 +1396,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-089",
+    "id": "jay-mv-088",
     "title": "蒲公英的约定",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1428,7 +1412,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-090",
+    "id": "jay-mv-089",
     "title": "无双",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1444,7 +1428,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-091",
+    "id": "jay-mv-090",
     "title": "我不配",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1460,7 +1444,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-092",
+    "id": "jay-mv-091",
     "title": "扯",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1476,7 +1460,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-093",
+    "id": "jay-mv-092",
     "title": "甜甜的",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1492,7 +1476,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-094",
+    "id": "jay-mv-093",
     "title": "最长的电影",
     "artist": "周杰伦",
     "album": "我很忙",
@@ -1508,7 +1492,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-095",
+    "id": "jay-mv-094",
     "title": "龙战骑士",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1524,7 +1508,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-096",
+    "id": "jay-mv-095",
     "title": "给我一首歌的时间",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1540,7 +1524,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-097",
+    "id": "jay-mv-096",
     "title": "蛇舞",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1556,7 +1540,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-098",
+    "id": "jay-mv-097",
     "title": "花海",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1572,7 +1556,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-099",
+    "id": "jay-mv-098",
     "title": "魔术先生",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1588,7 +1572,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-100",
+    "id": "jay-mv-099",
     "title": "说好的幸福呢",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1604,7 +1588,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-101",
+    "id": "jay-mv-100",
     "title": "兰亭序",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1620,7 +1604,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-102",
+    "id": "jay-mv-101",
     "title": "流浪诗人",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1636,7 +1620,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-103",
+    "id": "jay-mv-102",
     "title": "时光机",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1652,7 +1636,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-104",
+    "id": "jay-mv-103",
     "title": "乔克叔叔",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1668,7 +1652,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-105",
+    "id": "jay-mv-104",
     "title": "稻香",
     "artist": "周杰伦",
     "album": "魔杰座",
@@ -1684,7 +1668,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-106",
+    "id": "jay-mv-105",
     "title": "跨时代",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1700,7 +1684,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-107",
+    "id": "jay-mv-106",
     "title": "说了再见",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1716,7 +1700,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-108",
+    "id": "jay-mv-107",
     "title": "烟花易冷",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1732,7 +1716,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-109",
+    "id": "jay-mv-108",
     "title": "免费教学录影带",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1742,13 +1726,13 @@ export const fixedVideos = [
     "poster": "/media/videos/10.%E8%B7%A8%E6%97%B6%E4%BB%A3/loadream.jpg",
     "sourcePath": "videos/10.跨时代/04.免费教学录影带.mp4",
     "format": "mp4",
-    "size": 84350502,
+    "size": 46795707,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-110",
+    "id": "jay-mv-109",
     "title": "好久不见",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1764,7 +1748,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-111",
+    "id": "jay-mv-110",
     "title": "雨下一整夜",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1780,7 +1764,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-112",
+    "id": "jay-mv-111",
     "title": "嘻哈空姐",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1790,13 +1774,13 @@ export const fixedVideos = [
     "poster": "/media/videos/10.%E8%B7%A8%E6%97%B6%E4%BB%A3/loadream.jpg",
     "sourcePath": "videos/10.跨时代/07.嘻哈空姐.mp4",
     "format": "mp4",
-    "size": 52853614,
+    "size": 36884889,
     "configured": true,
     "inAppPlayable": true,
     "needsConvert": false
   },
   {
-    "id": "jay-mv-113",
+    "id": "jay-mv-112",
     "title": "我落泪情绪零碎",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1812,7 +1796,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-114",
+    "id": "jay-mv-113",
     "title": "爱的飞行日记",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1828,7 +1812,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-115",
+    "id": "jay-mv-114",
     "title": "自导自演",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1844,7 +1828,7 @@ export const fixedVideos = [
     "needsConvert": false
   },
   {
-    "id": "jay-mv-116",
+    "id": "jay-mv-115",
     "title": "超人不会飞",
     "artist": "周杰伦",
     "album": "跨时代",
@@ -1866,7 +1850,7 @@ export const videoAlbums = [
     "order": 1,
     "name": "JAY",
     "folder": "01.JAY",
-    "count": 11,
+    "count": 10,
     "poster": "/media/videos/01.JAY/jay.jpg"
   },
   {

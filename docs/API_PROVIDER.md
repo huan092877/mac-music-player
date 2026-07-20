@@ -4,13 +4,26 @@
 
 ## 配置入口
 
-打开客户端后进入 `Settings -> API Music Source`：
+项目默认从根目录 `.env` 读取 API 配置，登录后可直接使用在线搜索、播放和歌词能力：
 
-- **启用 API 获取音乐**：开启后搜索页会优先请求 API。
-- **API Base URL**：例如 `http://localhost:3000`。
-- **Platform**：传给后端的音乐源标识，例如 `qq`、`netease`、`kugou` 或自定义 `api`。
+```env
+VITE_API_ENABLED=true
+VITE_API_BASE_URL=http://localhost:3001
+VITE_API_PLATFORM=netease
+VITE_API_QUALITY=standard
+VITE_AUDD_TOKEN=5a30a8b33431e44089250b0a5fa3f12c
 
-配置保存在浏览器 `localStorage` 的 `gm-api-provider-config-v1`。
+PORT=3001
+METING_API_URL=https://api.i-meto.com/meting/api
+```
+
+应用内不再提供 API 配置表单，避免普通用户看到服务参数。需要调整时直接修改 `.env`：
+
+- **在线 API**：由 `VITE_API_ENABLED` 控制。
+- **API Base URL**：由 `VITE_API_BASE_URL` 控制。
+- **Platform**：由 `VITE_API_PLATFORM` 控制，例如 `netease`、`tencent`、`kugou`。
+
+如果旧版本留下了“关闭且空 Base URL”的本地配置，客户端会自动回退到 `.env` 默认值。
 
 ## 搜索接口
 
@@ -97,8 +110,8 @@ npm start          # 中间层，监听 3001
 > `https://api.i-meto.com/meting/api`（仅供测试联调）。节点不稳定时，可用环境变量
 > `METING_API_URL` 换成其他公开节点或自建节点，用 `PORT` 改监听端口。
 
-然后在客户端「设置」里启用 API，Base URL 填 `http://localhost:3001`，
-Platform 填 `netease` / `tencent` / `kugou`（不填或 `api` 默认走网易云）。
+客户端默认读取 `.env` 中的 `VITE_API_BASE_URL=http://localhost:3001`，
+Platform 默认 `netease`。修改 `.env` 后需要重启 Vite / Electron 和中间层进程。
 
 中间层做的事：
 - `/api/search` ← Meting `type=search`，并把搜索阶段拿到的直链暂存到 `_url` 字段。

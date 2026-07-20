@@ -3,8 +3,28 @@
  * 把 Meting 的返回“洗”成客户端契约（docs/API_PROVIDER.md）。
  * 需要 Node 18+（内置全局 fetch）。
  */
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
+
+function loadEnvFile(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+  lines.forEach((line) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) return;
+    const match = /^([\w.-]+)\s*=\s*(.*)$/.exec(trimmed);
+    if (!match) return;
+    const key = match[1];
+    if (process.env[key] !== undefined) return;
+    const value = match[2].replace(/^['"]|['"]$/g, '');
+    process.env[key] = value;
+  });
+}
+
+loadEnvFile(path.join(__dirname, '..', '.env'));
+loadEnvFile(path.join(__dirname, '.env'));
 
 const app = express();
 app.use(cors());

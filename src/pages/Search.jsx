@@ -4,7 +4,6 @@ import TrackList from '../components/TrackList.jsx';
 import SearchDiscover from '../components/SearchDiscover.jsx';
 import * as apiProvider from '../core/apiProvider.js';
 import { allSongs } from '../core/catalog.js';
-import { useUI } from '../store/UIContext.jsx';
 import { useUser } from '../store/UserContext.jsx';
 
 /** 实时跟踪 API 配置：设置弹窗里一改，这里立即拿到新值 */
@@ -52,7 +51,6 @@ export default function Search() {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('q') || '';
   const page = Math.max(1, Number(searchParams.get('page')) || 1);
-  const { openSettings } = useUI();
   const { recordSearch } = useUser();
   const apiConfig = useApiConfig();
   const apiReady = apiConfig.enabled && apiConfig.baseUrl;
@@ -149,10 +147,7 @@ export default function Search() {
             </div>
             {!apiReady && (
               <div className="gm-empty">
-                在线搜索未启用：需要先启用 API 并填写 Base URL。
-                <div style={{ marginTop: 12 }}>
-                  <button className="gm-pill primary" onClick={openSettings}>去设置里启用</button>
-                </div>
+                在线 API 未就绪：请确认已生成 .env，并重启客户端 / Vite 服务让默认配置生效。
               </div>
             )}
             {apiReady && loading && <div className="gm-empty">正在通过 API 搜索…</div>}
