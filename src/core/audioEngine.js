@@ -2,6 +2,7 @@
 import React from 'react';
 import * as apiProvider from './apiProvider.js';
 import { clockFmt } from './catalog.js';
+import { mediaUrl } from './media.js';
 
 const AUDIO_EXT_RE = /\.(mp3|m4a|aac|wav|flac|ogg|opus)$/i;
 
@@ -12,7 +13,7 @@ export function hasPlayableSource(item) {
 function getTrackSource(item) {
   if (!item || !item.track) return '';
   // 本地文件优先走 blob，不被 API 解析结果覆盖
-  return item.track.objectUrl || item.track.url || item.track.src || '';
+  return item.track.objectUrl || mediaUrl(item.track.url) || mediaUrl(item.track.src) || '';
 }
 
 function titleFromFile(file) {

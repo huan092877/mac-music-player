@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import appIconUrl from '../../assets/app-icon.png';
 import { playlists } from '../core/catalog.js';
 import { useUser } from '../store/UserContext.jsx';
 
@@ -50,7 +51,7 @@ export default function Sidebar() {
       <div className="gm-traffic-space" />
 
       <div className="gm-logo">
-        <span className="logo-dot" />
+        <img className="logo-icon" src={appIconUrl} alt="" aria-hidden="true" />
         <strong>Cookie 音乐</strong>
       </div>
 

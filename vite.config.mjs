@@ -5,6 +5,7 @@ const isGitHubPages = process.env.GITHUB_PAGES === 'true';
 
 export default defineConfig({
   plugins: [react()],
+  publicDir: false,
   // Electron 用相对路径；GitHub Pages 用仓库子路径
   base: isGitHubPages ? '/mac-music-player/' : './',
   build: {

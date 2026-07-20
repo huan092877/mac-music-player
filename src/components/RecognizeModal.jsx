@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { MicIcon } from './Icons.jsx';
 import * as apiProvider from '../core/apiProvider.js';
 import { startRecording, recognize } from '../core/recognize.js';
 
@@ -134,21 +135,21 @@ export default function RecognizeModal({ open, onClose }) {
         {token && phase === 'idle' && (
           <div className="recognize-body">
             <p className="modal-hint">让周围的音乐响起来，点击开始后录制 {RECORD_SECONDS} 秒进行识别。</p>
-            <button className="recognize-mic" onClick={begin}>🎤</button>
+            <button className="recognize-mic" onClick={begin}><MicIcon /></button>
             <p className="recognize-tip">点击开始识别</p>
           </div>
         )}
 
         {token && phase === 'recording' && (
           <div className="recognize-body">
-            <button className="recognize-mic listening" onClick={stopEarly}>🎤</button>
+            <button className="recognize-mic listening" onClick={stopEarly}><MicIcon listening /></button>
             <p className="recognize-tip">正在聆听… {countdown}s（点麦克风提前结束）</p>
           </div>
         )}
 
         {token && phase === 'processing' && (
           <div className="recognize-body">
-            <button className="recognize-mic listening" disabled>🎤</button>
+            <button className="recognize-mic listening" disabled><MicIcon listening /></button>
             <p className="recognize-tip">正在识别…</p>
           </div>
         )}

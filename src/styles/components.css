@@ -46,6 +46,60 @@
   padding: 7px 11px;
 }
 
+.cm-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cm-icon .icon-glow {
+  stroke: color-mix(in srgb, var(--dyn-primary) 70%, currentColor);
+  opacity: 0.32;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--dyn-primary) 42%, transparent));
+}
+
+.cm-icon .icon-spark,
+.cm-icon .volume-wave {
+  stroke: color-mix(in srgb, var(--dyn-primary) 74%, currentColor);
+}
+
+.smart-icon-btn {
+  position: relative;
+  overflow: hidden;
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.22), transparent 34%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--dyn-primary) 22%, var(--surface-input)),
+      color-mix(in srgb, #3b82f6 18%, var(--surface-input)));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px color-mix(in srgb, var(--dyn-primary) 18%, transparent);
+}
+
+.smart-icon-btn::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.smart-icon-btn:hover {
+  color: #fff;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.3), transparent 36%),
+    linear-gradient(145deg, var(--dyn-primary), color-mix(in srgb, #3b82f6 45%, var(--dyn-primary-dark)));
+}
+
 .gm-link {
   color: var(--text-2);
   font-size: 13px;
@@ -533,16 +587,38 @@
   margin: 22px auto 12px;
   display: grid;
   place-items: center;
-  font-size: 42px;
   border-radius: 50%;
   border: none;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--dyn-primary), var(--dyn-primary-dark));
-  transition: transform 0.2s var(--ease);
+  color: #fff;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.32), transparent 28%),
+    linear-gradient(135deg, var(--dyn-primary), color-mix(in srgb, #3b82f6 35%, var(--dyn-primary-dark)));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 44px color-mix(in srgb, var(--dyn-primary) 35%, transparent);
+  transition: transform 0.2s var(--ease), filter 0.2s var(--ease);
+}
+
+.recognize-mic .cm-icon {
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.65;
+}
+
+.recognize-mic .icon-glow {
+  stroke: rgba(255, 255, 255, 0.72);
+  opacity: 0.55;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.36));
+}
+
+.recognize-mic .icon-spark {
+  stroke: rgba(255, 255, 255, 0.78);
 }
 
 .recognize-mic:hover {
   transform: scale(1.05);
+  filter: brightness(1.08) saturate(1.08);
 }
 
 .recognize-mic.listening {
@@ -809,6 +885,25 @@
   font-size: 13px;
 }
 
+.pb-btn .cm-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.pb-btn:hover .cm-icon {
+  color: color-mix(in srgb, var(--dyn-primary) 72%, var(--text));
+  transform: scale(1.04);
+}
+
+.pb-btn .volume-icon.muted {
+  color: #ff6b81;
+}
+
+.pb-btn .volume-icon.muted .volume-x {
+  stroke: currentColor;
+}
+
 .pb-count {
   position: absolute;
   top: 2px;
@@ -823,10 +918,6 @@
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
-}
-
-.pb-vol-icon {
-  font-size: 13px;
 }
 
 .pb-extra input {

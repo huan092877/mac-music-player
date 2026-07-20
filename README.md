@@ -55,6 +55,18 @@ npm run videos:setup
 
 新增视频后重新扫描：`npm run videos:scan`
 
+## 打包 macOS 应用
+
+```bash
+npm run pack:mac   # 生成未压缩 .app，便于本机检查
+npm run dist:mac   # 生成 dmg / zip，输出到 out/
+```
+
+打包时 `public` 不会复制进 `dist` / asar。`electron-builder` 会把 `public/media`
+放到 `Contents/Resources/media`，应用内的 `/media/...` 会通过 `cookie-media://`
+映射到 `process.resourcesPath/media`。在线 API 中间层会随 Electron 主进程自动启动，
+默认监听 `127.0.0.1:3001`。
+
 ## 在线音乐 API
 
 项目已生成默认 `.env`，登录后即可直接搜索 / 播放在线音乐，无需用户手动配置。

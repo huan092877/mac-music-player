@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Cover from '../components/Cover.jsx';
+import { VolumeIcon } from '../components/Icons.jsx';
 import PlayModeButton from '../components/PlayModeButton.jsx';
 import { usePlayer } from '../store/PlayerContext.jsx';
 import { useUser } from '../store/UserContext.jsx';
@@ -225,7 +226,7 @@ export default function NowPlaying() {
           <button className="pb-btn" title="下一首" onClick={next}>⏭</button>
           <div className="np-volume">
             <button className="pb-btn" title={volume === 0 ? '取消静音' : '静音'} onClick={toggleMute}>
-              {volume === 0 ? '🔇' : '🔊'}
+              <VolumeIcon muted={volume === 0} />
             </button>
             <input type="range" min="0" max="1" step="0.01" value={volume}
               aria-label="音量"

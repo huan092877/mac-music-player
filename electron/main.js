@@ -1,14 +1,30 @@
-const { app, BrowserWindow, dialog, ipcMain, nativeImage, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, nativeImage, net, protocol, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { pathToFileURL } = require('url');
+const { startApiServer } = require('../server');
 
 const isMac = process.platform === 'darwin';
 const PROTOCOL = 'cookie-music';
+const MEDIA_PROTOCOL = 'cookie-media';
 const appIconPath = path.join(__dirname, '..', 'assets', 'app-icon.png');
 const appIcon = nativeImage.createFromPath(appIconPath);
 
 let mainWindow = null;
 let pendingDeepLink = null;
+let apiServerHandle = null;
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: MEDIA_PROTOCOL,
+    privileges: {
+      standard: true,
+      secure: true,
+      stream: true,
+      supportFetchAPI: true,
+    },
+  },
+]);
 
 const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
@@ -34,6 +50,56 @@ function registerProtocol() {
     }
   }
   app.setAsDefaultProtocolClient(PROTOCOL);
+}
+
+function mediaRoots() {
+  const roots = [
+    path.join(__dirname, '..', 'public', 'media'),
+    path.join(__dirname, '..', 'dist', 'media'),
+  ];
+  if (process.resourcesPath) {
+    roots.unshift(path.join(process.resourcesPath, 'media'));
+  }
+  return roots;
+}
+
+function safeJoin(root, relativePath) {
+  const normalized = path.normalize(relativePath).replace(/^(\.\.(\/|\\|$))+/, '');
+  const filePath = path.join(root, normalized);
+  const relative = path.relative(root, filePath);
+  if (relative.startsWith('..') || path.isAbsolute(relative)) return null;
+  return filePath;
+}
+
+function findMediaFile(mediaUrl) {
+  const raw = String(mediaUrl || '');
+  let relativePath = raw.replace(/^[a-z][a-z0-9+.-]*:\/\/media\/?/i, '').replace(/^\/?media\/?/i, '');
+  relativePath = decodeURIComponent(relativePath.split(/[?#]/)[0] || '');
+  if (!relativePath) return null;
+
+  return mediaRoots()
+    .map((root) => safeJoin(root, relativePath))
+    .filter(Boolean)
+    .find((filePath) => fs.existsSync(filePath));
+}
+
+function registerMediaProtocol() {
+  protocol.handle(MEDIA_PROTOCOL, async (request) => {
+    const filePath = findMediaFile(request.url);
+    if (!filePath) {
+      return new Response('Media file not found', { status: 404 });
+    }
+    return net.fetch(pathToFileURL(filePath).toString());
+  });
+}
+
+async function startEmbeddedApiServer() {
+  if (apiServerHandle || process.env.COOKIE_MUSIC_EXTERNAL_API === 'true') return;
+  try {
+    apiServerHandle = await startApiServer({ host: '127.0.0.1', port: process.env.PORT || 3001 });
+  } catch (error) {
+    console.error('内置 API 中间层启动失败:', error);
+  }
 }
 
 function createMainWindow() {
@@ -93,6 +159,9 @@ if (gotTheLock) {
 }
 
 app.whenReady().then(() => {
+  registerMediaProtocol();
+  startEmbeddedApiServer();
+
   if (isMac && !appIcon.isEmpty()) {
     app.dock.setIcon(appIcon);
   }
@@ -109,14 +178,9 @@ app.whenReady().then(() => {
 
   /** 把 /media/... 公共资源 URL 解析成磁盘绝对路径，并用系统默认播放器打开（支持 mkv） */
   ipcMain.handle('music:open-media', async (_event, mediaUrl) => {
-    const rel = decodeURIComponent(String(mediaUrl || '').replace(/^\//, ''));
-    const candidates = [
-      path.join(__dirname, '..', 'public', rel),
-      path.join(__dirname, '..', 'dist', rel),
-    ];
-    const filePath = candidates.find((p) => fs.existsSync(p));
+    const filePath = findMediaFile(mediaUrl);
     if (!filePath) {
-      return { ok: false, error: `文件不存在: ${rel}` };
+      return { ok: false, error: `文件不存在: ${mediaUrl}` };
     }
     const err = await shell.openPath(filePath);
     return err ? { ok: false, error: err, path: filePath } : { ok: true, path: filePath };
@@ -137,4 +201,9 @@ app.whenReady().then(() => {
 
 app.on('window-all-closed', () => {
   if (!isMac) app.quit();
+});
+
+app.on('before-quit', () => {
+  apiServerHandle?.server?.close();
+  apiServerHandle = null;
 });

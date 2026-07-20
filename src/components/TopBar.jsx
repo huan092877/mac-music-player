@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { HOT_SEARCHES } from '../core/catalog.js';
+import { MicIcon } from './Icons.jsx';
 import { usePlayer } from '../store/PlayerContext.jsx';
 import { useUser } from '../store/UserContext.jsx';
 import { useUI } from '../store/UIContext.jsx';
@@ -105,7 +106,9 @@ export default function TopBar({ onOpenSettings, onOpenRecognize }) {
         <button className="gm-pill" onClick={() => fileInputRef.current?.click()}>＋ 导入本地音乐</button>
         <button className="gm-pill icon" title={theme === 'light' ? '切换深色' : '切换浅色'}
           onClick={toggleTheme}>{theme === 'light' ? '☾' : '☀'}</button>
-        <button className="gm-pill icon" title="听歌识曲" onClick={onOpenRecognize}>🎤</button>
+        <button className="gm-pill icon smart-icon-btn" title="听歌识曲" onClick={onOpenRecognize}>
+          <MicIcon />
+        </button>
         <button className="gm-pill icon" title="设置" onClick={onOpenSettings}>⚙</button>
         <button className={`gm-avatar-btn ${user ? 'logged' : ''}`}
           title={user ? `${user.nickname} · 个人中心` : '登录 / 个人中心'}

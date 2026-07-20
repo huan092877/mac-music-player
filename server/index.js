@@ -25,6 +25,9 @@ function loadEnvFile(filePath) {
 
 loadEnvFile(path.join(__dirname, '..', '.env'));
 loadEnvFile(path.join(__dirname, '.env'));
+if (process.resourcesPath) {
+  loadEnvFile(path.join(process.resourcesPath, '.env'));
+}
 
 const app = express();
 app.use(cors());
@@ -33,7 +36,7 @@ app.use(express.json());
 // 社区免费提供的 Meting API 节点（仅供测试联调）。
 // 若不稳定可换其他公开节点，或用 Docker 自建，用 METING_API_URL 覆盖即可。
 const METING_API_URL = process.env.METING_API_URL || 'https://api.i-meto.com/meting/api';
-const PORT = process.env.PORT || 3001;
+const DEFAULT_PORT = Number(process.env.PORT) || 3001;
 const PAGE_SIZE = 30;
 
 const NETEASE_HEADERS = {
@@ -307,7 +310,39 @@ app.get('/api/lyric', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`API 聚合中间层已启动: http://localhost:${PORT}`);
-  console.log(`当前底层数据源: ${METING_API_URL}`);
-});
+function startApiServer(options = {}) {
+  const port = Number(options.port ?? DEFAULT_PORT);
+  const host = options.host || process.env.HOST;
+
+  return new Promise((resolve, reject) => {
+    const server = app.listen(port, host, () => {
+      const address = server.address();
+      const actualPort = typeof address === 'object' && address ? address.port : port;
+      const actualHost = host || 'localhost';
+      console.log(`API 聚合中间层已启动: http://${actualHost}:${actualPort}`);
+      console.log(`当前底层数据源: ${METING_API_URL}`);
+      resolve({
+        app,
+        server,
+        port: actualPort,
+        host: actualHost,
+        url: `http://${actualHost}:${actualPort}`,
+        close: () => new Promise((done) => server.close(done)),
+      });
+    });
+
+    server.once('error', reject);
+  });
+}
+
+if (require.main === module) {
+  startApiServer().catch((error) => {
+    console.error('API 聚合中间层启动失败:', error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = {
+  app,
+  startApiServer,
+};

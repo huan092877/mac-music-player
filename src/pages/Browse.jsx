@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Cover from '../components/Cover.jsx';
 import { playlists, albums, artists, stations, videos, makeItem } from '../core/catalog.js';
+import { mediaUrl } from '../core/media.js';
 import { usePlayer } from '../store/PlayerContext.jsx';
 
 /** 浏览：曲库全景（歌单 / 专辑 / 歌手 / 电台入口） */
@@ -83,7 +84,7 @@ export default function Browse() {
           {videos.slice(0, 8).map((video) => (
             <Link key={video.id} to="/videos" className="gm-video-card">
               <span className="video-thumb">
-                <img src={video.poster} alt="" loading="eager" draggable={false} />
+                <img src={mediaUrl(video.poster)} alt="" loading="eager" draggable={false} />
                 <span className="video-play">▶</span>
                 <span className="video-badge">{(video.format || 'mv').toUpperCase()}</span>
               </span>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { videos, videoAlbums } from '../core/catalog.js';
+import { mediaUrl } from '../core/media.js';
 import { usePlayer } from '../store/PlayerContext.jsx';
 
 const HIDDEN_FIXED_VIDEOS_KEY = 'gm-hidden-fixed-videos';
@@ -36,14 +37,6 @@ function formatSize(bytes) {
   if (!bytes) return '';
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-function mediaUrl(url) {
-  if (!url || !url.startsWith('/media/')) return url;
-  if (typeof window !== 'undefined' && window.location.protocol === 'file:') {
-    return `.${url}`;
-  }
-  return url;
 }
 
 function canPlayInApp(video) {

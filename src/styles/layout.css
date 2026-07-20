@@ -44,11 +44,12 @@
   letter-spacing: 0.2px;
 }
 
-.logo-dot {
+.logo-icon {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--dyn-primary), var(--dyn-primary-dark));
+  display: block;
+  object-fit: cover;
   box-shadow: 0 5px 18px color-mix(in srgb, var(--dyn-primary) 55%, transparent);
 }
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useArtwork } from '../core/artwork.js';
+import { mediaUrl } from '../core/media.js';
 
 function hashText(text) {
   let hash = 2166136261 >>> 0;
@@ -53,7 +54,7 @@ export default function Cover({ item, artistName, albumTitle, colors, seed, size
     }
   }
   const fetched = useArtwork(kind, name, title);
-  const artwork = ownArtwork || fetched;
+  const artwork = mediaUrl(ownArtwork || fetched);
 
   const fallbackSeed = seed || item?.track?.title || item?.album?.seed || item?.album?.title || 'Cookie Music';
   const palette = colors || (isFixedResource ? colorPair(fallbackSeed) : item?.album?.colors) || colorPair(fallbackSeed);
